@@ -1,0 +1,18 @@
+{
+  "default_status": "CLOSED",
+  "days": [
+    {"date": "2026-11-17", "status": "FULL", "events": [{"time_et": "08:30", "name": "US Retail Sales (Oct)"}]},
+    {"date": "2026-11-18", "status": "FULL", "events": [{"time_et": "14:00", "name": "FOMC Minutes"}]},
+    {"date": "2026-11-19", "status": "FULL", "events": []},
+    {"date": "2026-11-20", "status": "FULL", "events": []},
+    {"date": "2026-11-23", "status": "FULL", "events": []},
+    {"date": "2026-11-24", "status": "FULL", "events": []},
+    {"date": "2026-11-25", "status": "FULL", "events": [{"time_et": "08:30", "name": "PCE (Oct)"}, {"time_et": "14:00", "name": "Fed Beige Book"}]},
+    {"date": "2026-11-26", "status": "CLOSED", "events": []},
+    {"date": "2026-11-27", "status": "HALF", "events": []}
+  ],
+  "earnings_known_through": "2026-11-27",
+  "earnings": [
+    {"symbol": "US.NVDA", "date": "2026-11-17", "timing": "AMC", "source": "NVIDIA IR release 2026-10-28: Q3 FY2027 results 2026-11-17, call 17:00 ET", "as_of": "2026-11-17"}
+  ]
+}

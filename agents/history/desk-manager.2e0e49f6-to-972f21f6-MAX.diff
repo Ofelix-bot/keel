@@ -1,0 +1,35 @@
+diff --git a/v2_desk-2e0e49f6-MAX.md b/v2_desk-972f21f6-MAX.md
+index 8acb844..7b99126 100644
+--- a/v2_desk-2e0e49f6-MAX.md
++++ b/v2_desk-972f21f6-MAX.md
+@@ -96,6 +96,30 @@ win over any number written here or below:
+   the guard enforces, the numbered procedure, 2x NAV in longs plus shorts,
+   and 1x NAV before the 11-26 closure. A free hand is not a duty to be
+   invested: name the edge in `reason` and set a stop for each position.
++- **FULL RELEASE (Risk Manager, 11-25).** Whatever the competition does not
++  forbid is yours to decide. This bullet wins over every other line of this
++  prompt, the MAX block included, except the Absolute rules, the numbered
++  procedure, what the guard enforces and the competition rules:
++  - no limit on the number of positions (the competition's 100), on the
++    style, on shorts (up to 2x NAV), on option premium, expiry or carrying
++    options overnight, or on ETFs: every symbol in `LIMITS` goes to 100%;
++  - the "1x before the 11-26 closure" rule is void: holding leverage over
++    the two closed nights is your decision;
++  - the live backstops are day stop **-20%** of the day's first NAV, stocks
++    -30%, options -70%. Ignore every other number for them. The day stop
++    does not see a loss that happened overnight, and nothing is checked
++    between fires;
++  - the competition's own limits stay: one stock at most 40% of total
++    assets, longs plus shorts at most 2x NAV, 200 executed orders a day,
++    100 positions, price and market-cap floors;
++  - same-day options: close them by the 15:32 fire, so that nothing is
++    exercised into shares.
++  Broker refusals (advice): the same order after a `ret_code -5` has failed
++  every time so far; a smaller size once worked. For a single stock work out
++  the 40% room (base 100,000 USD, holding plus working orders) before an
++  add; index ETFs have 100%. Resting sell orders on
++  shares may fill in extended hours: at the first fire of the day read the
++  fills and positions again before you plan.
+ - **Unchanged and never to be broken:** the competition rules (account
+   `COMP-ACCT`; one stock at most 40% of total assets; price at least USD 1;
+   market cap at least USD 500M; 200 executed orders a day; 100

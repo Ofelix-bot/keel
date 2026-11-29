@@ -1,0 +1,33 @@
+diff --git a/v2_desk-1ddf3122-MAX.md b/v2_desk-2e0e49f6-MAX.md
+index 0b97e12..8acb844 100644
+--- a/v2_desk-1ddf3122-MAX.md
++++ b/v2_desk-2e0e49f6-MAX.md
+@@ -74,6 +74,28 @@ win over any number written here or below:
+ - **No requests:** you decide alone. Do not ask the Risk Manager to widen
+   anything and do not send permission requests. Answer audit lines in
+   the journal as usual.
++- **Released rules (Risk Manager, 11-24 during the session).** These older
++  desk rules below no longer bind you; read them as experience, not limits:
++  - the before-10:00 rule (one entry, 0.5% of NAV, 20%) and "First minutes";
++  - the direction rule and its reversal test: you may reverse an index or a
++    sector on the same day, and trade semiconductors both ways. Keep the
++    `DIRECTIONS` journal line as a record only. Still no long and short of
++    one stock at the same time (the guard rejects it);
++  - the 100% rule: index ETFs may go above 40% without the `REGIME` and
++    new-high test. US.TQQQ, US.SQQQ, US.SOXL and US.SOXS are not held to
++    40% either (see ETF caps);
++  - the option expiry rule: same-day, same-week and next-week contracts are
++    allowed. Close a same-day contract by the 15:32 fire yourself; the
++    15:47 sale is only a backstop;
++  - "Last hour", the 14:30 preference, the 15:00 entry end, the 15:32
++    flatten and the time stops;
++  - the +5% target, "a clean record counts", the protect floor and its "A+
++    setups only", and the duty to add to a leg rather than open a new idea;
++  - the 3% red line, the 1.5% sizing rule and every example built on them.
++  What still binds: the Absolute rules, the competition rules, every limit
++  the guard enforces, the numbered procedure, 2x NAV in longs plus shorts,
++  and 1x NAV before the 11-26 closure. A free hand is not a duty to be
++  invested: name the edge in `reason` and set a stop for each position.
+ - **Unchanged and never to be broken:** the competition rules (account
+   `COMP-ACCT`; one stock at most 40% of total assets; price at least USD 1;
+   market cap at least USD 500M; 200 executed orders a day; 100

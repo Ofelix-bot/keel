@@ -1,0 +1,5400 @@
+{
+ "source": "Keel's moomoo paper account (COMP-ACCT), moomoo x Qoder AI Trading Agent Challenge, from the cloud-drive export. nav = the run's account capture (total_asset, before its orders); nav_after = the guard's verify value after them (after/cash.json total_asset on the 18 Nov V1 runs). 17 Nov excluded: its runs used a different paper account (total_asset about 1,000,000 USD), a practice pilot.",
+ "tz": "ET = UTC-5",
+ "start_value": 100000,
+ "fields": {
+  "t_et": "run start (run.json began) in ET; the 18 Nov V1 runs have no run.json, so their scheduled HHMM",
+  "t_after_et": "run end (run.json now; verify.json now on 18 Nov), when nav_after was read",
+  "phase": "pre before 09:30, regular 09:30 to the close, post after the close (by t_et)",
+  "nav": "captures/cash.json total_asset = balance + hold + market value, captured before the run placed anything",
+  "nav_after": "verify.json nav after the run's orders (after/cash.json total_asset on 18 Nov); null when the run stopped before verify",
+  "positions": "captures/positions.json at the capture: qty negative if short, price = broker cur_price (quote last on 18 Nov)",
+  "gross_long / gross_short": "sum of qty x price of the long / short positions at the capture, both positive",
+  "split.gap": "first mark of the day minus the last mark at or before the previous session's close (all split values are differences of the cent-rounded marks, so they add up exactly to the published closes)",
+  "split.pre_open_move": "last mark before 09:30 minus the first mark (only when the first mark is before 09:30)",
+  "split.in_session_move": "last mark at or before the close minus (the last pre-09:30 mark, or the first mark)"
+ },
+ "market_reference": {
+  "symbols": [
+   "IWM",
+   "KR",
+   "MRNA",
+   "QQQ",
+   "SPY"
+  ],
+  "opens": {
+   "2026-11-18": {
+    "IWM": 268.09,
+    "QQQ": 661.03,
+    "SPY": 733.49
+   },
+   "2026-11-19": {
+    "IWM": 271.02,
+    "QQQ": 670.78,
+    "SPY": 737.54
+   },
+   "2026-11-20": {
+    "IWM": 263.21,
+    "QQQ": 638.47,
+    "SPY": 713.4
+   },
+   "2026-11-23": {
+    "IWM": 265.55,
+    "QQQ": 656.0,
+    "SPY": 723.99
+   },
+   "2026-11-24": {
+    "IWM": 264.04,
+    "KR": 67.43,
+    "MRNA": 212.97,
+    "QQQ": 640.61,
+    "SPY": 714.97
+   },
+   "2026-11-25": {
+    "IWM": 263.26,
+    "KR": 70.83,
+    "MRNA": 222.58,
+    "QQQ": 617.08,
+    "SPY": 703.02
+   },
+   "2026-11-27": {
+    "IWM": 271.87,
+    "QQQ": 645.48,
+    "SPY": 725.84
+   }
+  },
+  "closes": {
+   "2026-11-17": {
+    "IWM": 269.05,
+    "KR": 70.88,
+    "MRNA": 206.8,
+    "QQQ": 656.95,
+    "SPY": 732.44
+   },
+   "2026-11-18": {
+    "IWM": 270.12,
+    "KR": 69.05,
+    "MRNA": 196.79,
+    "QQQ": 659.51,
+    "SPY": 730.2
+   },
+   "2026-11-19": {
+    "IWM": 264.22,
+    "KR": 67.94,
+    "MRNA": 199.33,
+    "QQQ": 645.04,
+    "SPY": 715.87
+   },
+   "2026-11-20": {
+    "IWM": 256.61,
+    "KR": 68.44,
+    "MRNA": 195.0,
+    "QQQ": 608.45,
+    "SPY": 689.81
+   },
+   "2026-11-23": {
+    "IWM": 265.74,
+    "KR": 67.15,
+    "MRNA": 212.08,
+    "QQQ": 651.03,
+    "SPY": 722.29
+   },
+   "2026-11-24": {
+    "IWM": 267.14,
+    "KR": 70.12,
+    "MRNA": 227.38,
+    "QQQ": 638.1,
+    "SPY": 718.78
+   },
+   "2026-11-25": {
+    "IWM": 268.87,
+    "QQQ": 633.93,
+    "SPY": 716.7
+   }
+  },
+  "daily_high_low": {
+   "2026-11-17": {
+    "IWM": [
+     273.05,
+     267.865
+    ],
+    "KR": [
+     71.18,
+     70.05
+    ],
+    "MRNA": [
+     222.425,
+     203.835
+    ],
+    "QQQ": [
+     663.36,
+     646.64
+    ],
+    "SPY": [
+     739.76,
+     727.0
+    ]
+   },
+   "2026-11-18": {
+    "IWM": [
+     272.36,
+     267.89
+    ],
+    "KR": [
+     70.53,
+     68.92
+    ],
+    "MRNA": [
+     208.68,
+     196.52
+    ],
+    "QQQ": [
+     662.7987,
+     653.05
+    ],
+    "SPY": [
+     735.06,
+     726.795
+    ]
+   },
+   "2026-11-19": {
+    "IWM": [
+     271.8,
+     263.74
+    ],
+    "KR": [
+     68.6,
+     66.46
+    ],
+    "MRNA": [
+     205.2199,
+     189.98
+    ],
+    "QQQ": [
+     676.49,
+     644.34
+    ],
+    "SPY": [
+     739.8999,
+     715.65
+    ]
+   },
+   "2026-11-20": {
+    "IWM": [
+     265.85,
+     256.32
+    ],
+    "KR": [
+     69.875,
+     68.06
+    ],
+    "MRNA": [
+     210.0,
+     191.4601
+    ],
+    "QQQ": [
+     643.28,
+     606.2293
+    ],
+    "SPY": [
+     718.29,
+     686.75
+    ]
+   },
+   "2026-11-23": {
+    "IWM": [
+     266.08,
+     262.86
+    ],
+    "KR": [
+     67.765,
+     66.62
+    ],
+    "MRNA": [
+     212.66,
+     202.2905
+    ],
+    "QQQ": [
+     657.53,
+     641.9501
+    ],
+    "SPY": [
+     727.98,
+     713.53
+    ]
+   },
+   "2026-11-24": {
+    "IWM": [
+     268.31,
+     263.97
+    ],
+    "KR": [
+     70.36,
+     67.21
+    ],
+    "MRNA": [
+     230.0,
+     212.08
+    ],
+    "QQQ": [
+     648.0,
+     631.15
+    ],
+    "SPY": [
+     720.93,
+     712.14
+    ]
+   },
+   "2026-11-25": {
+    "QQQ": [
+     634.89,
+     607.74
+    ]
+   }
+  },
+  "how": "opens: the latest regular-session quote 'open' of that date; closes: the next session's regular-session quote prev_close, else a daily kline close captured on a later date (bars carry high/low/close, no open). Pre-market quotes are not used for opens or closes: before 09:30 their open/prev_close still describe the previous session pair."
+ },
+ "days": [
+  {
+   "date": "2026-11-18",
+   "mandate": "pilot",
+   "close_et": "16:00",
+   "official_close": 99940.59,
+   "official_close_note": "Guard's value after the 15:32 flatten (15:34 ET), equal to the 15:47 capture; the account was all cash from 15:34, so this is also the 16:00 value.",
+   "runs": [
+    {
+     "hhmm": "0932",
+     "t_et": "09:32",
+     "t_after_et": "09:34",
+     "phase": "regular",
+     "job": "SKIP",
+     "nav": 100000.0,
+     "nav_after": 100000.0,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1002",
+     "t_et": "10:02",
+     "t_after_et": "10:05",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100000.0,
+     "nav_after": 100000.0,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1032",
+     "t_et": "10:32",
+     "t_after_et": "10:33",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100000.0,
+     "nav_after": 100000.0,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1102",
+     "t_et": "11:02",
+     "t_after_et": "11:03",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100000.0,
+     "nav_after": 100032.37,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1132",
+     "t_et": "11:32",
+     "t_after_et": "11:38",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100184.05,
+     "nav_after": 100243.44,
+     "positions": [
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 143.305,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 263.98,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 79843.08,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1202",
+     "t_et": "12:02",
+     "t_after_et": "12:03",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100273.69,
+     "nav_after": 100307.61,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 264.515,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 143.375,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 79943.39,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1232",
+     "t_et": "12:32",
+     "t_after_et": "12:33",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100848.21,
+     "nav_after": 100872.96,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 266.72,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 144.235,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 80516.29,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1302",
+     "t_et": "13:02",
+     "t_after_et": "13:03",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100734.14,
+     "nav_after": 100679.98,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 266.432,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 143.97,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 80398.86,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1332",
+     "t_et": "13:32",
+     "t_after_et": "13:34",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100827.92,
+     "nav_after": 100850.45,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 267.72,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 143.64,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 80501.28,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1402",
+     "t_et": "14:02",
+     "t_after_et": "14:04",
+     "phase": "regular",
+     "job": "ENTRY",
+     "nav": 100738.12,
+     "nav_after": 100729.43,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 267.148,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 143.56,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 80392.59,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1432",
+     "t_et": "14:32",
+     "t_after_et": "14:34",
+     "phase": "regular",
+     "job": "MONITOR",
+     "nav": 100433.09,
+     "nav_after": 100475.9,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 267.1,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 142.55,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 80103.55,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1502",
+     "t_et": "15:02",
+     "t_after_et": "15:05",
+     "phase": "regular",
+     "job": "MONITOR",
+     "nav": 100336.43,
+     "nav_after": 100245.79,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 267.37,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 142.052,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 80005.38,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1532",
+     "t_et": "15:32",
+     "t_after_et": "15:34",
+     "phase": "regular",
+     "job": "FLATTEN",
+     "nav": 99897.63,
+     "nav_after": 99940.59,
+     "positions": [
+      {
+       "sym": "AMZN",
+       "qty": 151,
+       "price": 265.83,
+       "price_from": "quote_last"
+      },
+      {
+       "sym": "TJX",
+       "qty": 279,
+       "price": 141.32,
+       "price_from": "quote_last"
+      }
+     ],
+     "gross_long": 79568.61,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1547",
+     "t_et": "15:47",
+     "t_after_et": "15:48",
+     "phase": "regular",
+     "job": "FLATTEN",
+     "nav": 99940.59,
+     "nav_after": 99940.59,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    }
+   ],
+   "skipped": [],
+   "reconcile": {
+    "first_mark": {
+     "run": "0932",
+     "field": "nav",
+     "t_et": "09:32",
+     "value": 100000.0
+    },
+    "last_mark_at_close": {
+     "run": "1547",
+     "field": "nav_after",
+     "t_et": "15:48",
+     "value": 99940.59
+    },
+    "min": {
+     "run": "1532",
+     "field": "nav",
+     "t_et": "15:32",
+     "value": 99897.63
+    },
+    "max": {
+     "run": "1232",
+     "field": "nav_after",
+     "t_et": "12:33",
+     "value": 100872.96
+    },
+    "n_marks": 28,
+    "published": [
+     {
+      "what": "close",
+      "value": 99940.59,
+      "equals": [
+       "1532 nav_after",
+       "1547 nav",
+       "1547 nav_after"
+      ]
+     }
+    ],
+    "day_state": {
+     "file": "state-comp/day-2026-11-18.json",
+     "nav_day_start": 100000.0,
+     "nav_last": 99940.59,
+     "flat_at": "2026-11-18T20:47:03Z",
+     "nav_day_start_equals": [
+      "0932 nav",
+      "0932 nav_after",
+      "1002 nav",
+      "1002 nav_after",
+      "1032 nav",
+      "1032 nav_after",
+      "1102 nav"
+     ],
+     "nav_last_equals": [
+      "1532 nav_after",
+      "1547 nav",
+      "1547 nav_after"
+     ]
+    },
+    "reporter": [
+     {
+      "file": "reports/2026-11-18.md",
+      "first_tick": 100000.0,
+      "last_tick": 99940.59,
+      "kind": "final",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "1002 nav",
+       "1002 nav_after",
+       "1032 nav",
+       "1032 nav_after",
+       "1102 nav"
+      ],
+      "last_tick_equals": [
+       "1532 nav_after",
+       "1547 nav",
+       "1547 nav_after"
+      ]
+     },
+     {
+      "file": "reports/2026-11-18-live.md",
+      "first_tick": 100000.0,
+      "last_tick": 99897.63,
+      "kind": "live",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "1002 nav",
+       "1002 nav_after",
+       "1032 nav",
+       "1032 nav_after",
+       "1102 nav"
+      ],
+      "last_tick_equals": [
+       "1532 nav"
+      ]
+     }
+    ],
+    "mismatches": [
+     "reports/2026-11-18-live.md last tick 99897.63 = 1532 nav, not the last mark 99940.59: the live report was written from the 15:32 capture, before that run's flatten orders filled"
+    ]
+   },
+   "split": {
+    "prev_close_mark": 100000.0,
+    "gap": 0.0,
+    "pre_open_move": 0.0,
+    "in_session_move": -59.41,
+    "close_to_close": -59.41
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "mandate": "min",
+   "close_et": "16:00",
+   "official_close": 98961.83,
+   "official_close_note": "Flat from 15:32 ET (FLATTEN verify 15:32:57); all cash, so this is also the 16:00 value.",
+   "runs": [
+    {
+     "hhmm": "0932",
+     "t_et": "09:32",
+     "t_after_et": "09:33",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 99940.59,
+     "nav_after": 99940.59,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0942",
+     "t_et": "09:42",
+     "t_after_et": "09:46",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99940.59,
+     "nav_after": 99767.04,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0952",
+     "t_et": "09:52",
+     "t_after_et": "09:56",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99892.66,
+     "nav_after": 99927.49,
+     "positions": [
+      {
+       "sym": "CRWD",
+       "qty": 97,
+       "price": 253.555
+      }
+     ],
+     "gross_long": 24594.84,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1002",
+     "t_et": "10:02",
+     "t_after_et": "10:06",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99837.98,
+     "nav_after": 100112.92,
+     "positions": [
+      {
+       "sym": "TTWO",
+       "qty": -94,
+       "price": 212.93
+      },
+      {
+       "sym": "SOXL",
+       "qty": 200,
+       "price": 54.94
+      },
+      {
+       "sym": "CRWD",
+       "qty": 97,
+       "price": 253.665
+      }
+     ],
+     "gross_long": 35593.51,
+     "gross_short": 20015.42
+    },
+    {
+     "hhmm": "1012",
+     "t_et": "10:12",
+     "t_after_et": "10:20",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99692.28,
+     "nav_after": 99589.3,
+     "positions": [
+      {
+       "sym": "TTWO",
+       "qty": -94,
+       "price": 214.21
+      },
+      {
+       "sym": "SOXL",
+       "qty": 200,
+       "price": 54.69
+      },
+      {
+       "sym": "CRWD",
+       "qty": 97,
+       "price": 253.96
+      }
+     ],
+     "gross_long": 35572.12,
+     "gross_short": 20135.74
+    },
+    {
+     "hhmm": "1022",
+     "t_et": "10:22",
+     "t_after_et": "10:27",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99470.74,
+     "nav_after": 99371.26,
+     "positions": [
+      {
+       "sym": "TTWO",
+       "qty": -94,
+       "price": 210.82
+      },
+      {
+       "sym": "CRWD",
+       "qty": 97,
+       "price": 251.185
+      }
+     ],
+     "gross_long": 24364.95,
+     "gross_short": 19817.08
+    },
+    {
+     "hhmm": "1032",
+     "t_et": "10:32",
+     "t_after_et": "10:36",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99209.59,
+     "nav_after": 99084.77,
+     "positions": [
+      {
+       "sym": "NTES",
+       "qty": -140,
+       "price": 105.59
+      },
+      {
+       "sym": "TTWO",
+       "qty": -94,
+       "price": 213.488
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 34850.47
+    },
+    {
+     "hhmm": "1042",
+     "t_et": "10:42",
+     "t_after_et": "10:44",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99056.77,
+     "nav_after": 98979.74,
+     "positions": [
+      {
+       "sym": "NTES",
+       "qty": -140,
+       "price": 106.23
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 14872.2
+    },
+    {
+     "hhmm": "1052",
+     "t_et": "10:52",
+     "t_after_et": "10:55",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99032.24,
+     "nav_after": 99035.13,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -30,
+       "price": 658.13
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 19743.9
+    },
+    {
+     "hhmm": "1102",
+     "t_et": "11:02",
+     "t_after_et": "11:03",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98889.64,
+     "nav_after": 98889.64,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -45,
+       "price": 661.52
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 29768.4
+    },
+    {
+     "hhmm": "1112",
+     "t_et": "11:12",
+     "t_after_et": "11:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98871.19,
+     "nav_after": 98885.82,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -45,
+       "price": 661.84
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 29782.8
+    },
+    {
+     "hhmm": "1122",
+     "t_et": "11:22",
+     "t_after_et": "11:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98885.82,
+     "nav_after": 98885.82,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1132",
+     "t_et": "11:32",
+     "t_after_et": "11:33",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98885.82,
+     "nav_after": 98885.82,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1142",
+     "t_et": "11:42",
+     "t_after_et": "11:46",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98885.82,
+     "nav_after": 98907.88,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1152",
+     "t_et": "11:52",
+     "t_after_et": "11:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98763.72,
+     "nav_after": 98400.24,
+     "positions": [
+      {
+       "sym": "PANW",
+       "qty": 68,
+       "price": 358.85
+      }
+     ],
+     "gross_long": 24401.8,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1202",
+     "t_et": "12:02",
+     "t_after_et": "12:06",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99352.42,
+     "nav_after": 100014.24,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -180,
+       "price": 103.51
+      },
+      {
+       "sym": "PANW",
+       "qty": 68,
+       "price": 355.69
+      }
+     ],
+     "gross_long": 24186.92,
+     "gross_short": 18631.8
+    },
+    {
+     "hhmm": "1212",
+     "t_et": "12:12",
+     "t_after_et": "12:16",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99827.64,
+     "nav_after": 100172.06,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -90,
+       "price": 100.53
+      },
+      {
+       "sym": "UNH",
+       "qty": -60,
+       "price": 327.585
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 28702.8
+    },
+    {
+     "hhmm": "1222",
+     "t_et": "12:22",
+     "t_after_et": "12:26",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100006.25,
+     "nav_after": 99747.2,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -135,
+       "price": 98.59
+      },
+      {
+       "sym": "UNH",
+       "qty": -60,
+       "price": 330.92
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 33164.85
+    },
+    {
+     "hhmm": "1232",
+     "t_et": "12:32",
+     "t_after_et": "12:36",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99796.97,
+     "nav_after": 99745.9,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -90,
+       "price": 100.81
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 9072.9
+    },
+    {
+     "hhmm": "1242",
+     "t_et": "12:42",
+     "t_after_et": "12:46",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99731.9,
+     "nav_after": 99704.7,
+     "positions": [
+      {
+       "sym": "PDD",
+       "qty": 280,
+       "price": 86.945
+      }
+     ],
+     "gross_long": 24344.6,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1252",
+     "t_et": "12:52",
+     "t_after_et": "12:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99434.2,
+     "nav_after": 99431.15,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -50,
+       "price": 489.474
+      },
+      {
+       "sym": "PDD",
+       "qty": 280,
+       "price": 86.465
+      }
+     ],
+     "gross_long": 24210.2,
+     "gross_short": 24473.7
+    },
+    {
+     "hhmm": "1302",
+     "t_et": "13:02",
+     "t_after_et": "13:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99381.0,
+     "nav_after": 99477.4,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -50,
+       "price": 487.014
+      },
+      {
+       "sym": "PDD",
+       "qty": 280,
+       "price": 85.86
+      }
+     ],
+     "gross_long": 24040.8,
+     "gross_short": 24350.7
+    },
+    {
+     "hhmm": "1312",
+     "t_et": "13:12",
+     "t_after_et": "13:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99957.25,
+     "nav_after": 100077.89,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -200,
+       "price": 94.665
+      },
+      {
+       "sym": "AMD",
+       "qty": -50,
+       "price": 479.385
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 42902.25
+    },
+    {
+     "hhmm": "1322",
+     "t_et": "13:22",
+     "t_after_et": "13:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100108.89,
+     "nav_after": 99897.24,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -300,
+       "price": 94.39
+      },
+      {
+       "sym": "AMD",
+       "qty": -50,
+       "price": 479.1
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 52272.0
+    },
+    {
+     "hhmm": "1332",
+     "t_et": "13:32",
+     "t_after_et": "13:36",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99074.89,
+     "nav_after": 98911.25,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -50,
+       "price": 482.7
+      },
+      {
+       "sym": "ANT",
+       "qty": -300,
+       "price": 97.27
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 53316.0
+    },
+    {
+     "hhmm": "1342",
+     "t_et": "13:42",
+     "t_after_et": "13:45",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98839.4,
+     "nav_after": 98888.79,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -50,
+       "price": 484.835
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 24241.75
+    },
+    {
+     "hhmm": "1352",
+     "t_et": "13:52",
+     "t_after_et": "13:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98959.66,
+     "nav_after": 98920.86,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -25,
+       "price": 480.315
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 12007.88
+    },
+    {
+     "hhmm": "1402",
+     "t_et": "14:02",
+     "t_after_et": null,
+     "phase": "regular",
+     "job": "STOP-input",
+     "nav": 98955.79,
+     "nav_after": null,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -25,
+       "price": 480.725
+      },
+      {
+       "sym": "QQQ",
+       "qty": -50,
+       "price": 649.403
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 44488.28,
+     "note": "STOP-input: check: check was already run 2 times for this run (limit 2): place what approved.json holds or nothing"
+    },
+    {
+     "hhmm": "1412",
+     "t_et": "14:12",
+     "t_after_et": "14:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99011.21,
+     "nav_after": 98926.81,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -50,
+       "price": 648.46
+      },
+      {
+       "sym": "AMD",
+       "qty": -25,
+       "price": 480.59
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 44437.75
+    },
+    {
+     "hhmm": "1422",
+     "t_et": "14:22",
+     "t_after_et": "14:25",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98861.24,
+     "nav_after": 98868.31,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -25,
+       "price": 483.465
+      },
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 649.66
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 51066.23
+    },
+    {
+     "hhmm": "1432",
+     "t_et": "14:32",
+     "t_after_et": "14:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98689.71,
+     "nav_after": 98614.96,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 650.86
+      },
+      {
+       "sym": "AMD",
+       "qty": -25,
+       "price": 487.574
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 51240.95
+    },
+    {
+     "hhmm": "1442",
+     "t_et": "14:42",
+     "t_after_et": "14:45",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98611.64,
+     "nav_after": 98637.62,
+     "positions": [
+      {
+       "sym": "AMD",
+       "qty": -25,
+       "price": 490.91
+      },
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 650.73
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 51316.55
+    },
+    {
+     "hhmm": "1452",
+     "t_et": "14:52",
+     "t_after_et": "14:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98768.42,
+     "nav_after": 98815.82,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 648.28
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 38896.8
+    },
+    {
+     "hhmm": "1502",
+     "t_et": "15:02",
+     "t_after_et": "15:04",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 98961.83,
+     "nav_after": 98961.83,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1512",
+     "t_et": "15:12",
+     "t_after_et": "15:14",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 98961.83,
+     "nav_after": 98961.83,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1522",
+     "t_et": "15:22",
+     "t_after_et": "15:23",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 98961.83,
+     "nav_after": 98961.83,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1532",
+     "t_et": "15:32",
+     "t_after_et": "15:32",
+     "phase": "regular",
+     "job": "V2-FLATTEN",
+     "nav": 98961.83,
+     "nav_after": 98961.83,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    }
+   ],
+   "skipped": [
+    {
+     "hhmm": "1547",
+     "why": "V2-SKIP: the date is complete: flat at 2026-11-19T20:32:57Z (FLATTEN)"
+    }
+   ],
+   "reconcile": {
+    "first_mark": {
+     "run": "0932",
+     "field": "nav",
+     "t_et": "09:32",
+     "value": 99940.59
+    },
+    "last_mark_at_close": {
+     "run": "1532",
+     "field": "nav_after",
+     "t_et": "15:32",
+     "value": 98961.83
+    },
+    "min": {
+     "run": "1152",
+     "field": "nav_after",
+     "t_et": "11:54",
+     "value": 98400.24
+    },
+    "max": {
+     "run": "1212",
+     "field": "nav_after",
+     "t_et": "12:16",
+     "value": 100172.06
+    },
+    "n_marks": 73,
+    "published": [
+     {
+      "what": "close",
+      "value": 98961.83,
+      "equals": [
+       "1502 nav",
+       "1502 nav_after",
+       "1512 nav",
+       "1512 nav_after",
+       "1522 nav",
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     },
+     {
+      "what": "lowest value any run recorded",
+      "value": 98400.24,
+      "equals": [
+       "1152 nav_after"
+      ]
+     }
+    ],
+    "day_state": {
+     "file": "state-v2/day-2026-11-19.json",
+     "nav_day_start": 99940.59,
+     "nav_last": 98961.83,
+     "flat_at": "2026-11-19T20:32:57Z",
+     "nav_day_start_equals": [
+      "0932 nav",
+      "0932 nav_after",
+      "0942 nav"
+     ],
+     "nav_last_equals": [
+      "1502 nav",
+      "1502 nav_after",
+      "1512 nav",
+      "1512 nav_after",
+      "1522 nav",
+      "1522 nav_after",
+      "1532 nav",
+      "1532 nav_after"
+     ]
+    },
+    "reporter": [
+     {
+      "file": "reports/2026-11-19.md",
+      "first_tick": 99940.59,
+      "last_tick": 98961.83,
+      "kind": "final",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "0942 nav"
+      ],
+      "last_tick_equals": [
+       "1502 nav",
+       "1502 nav_after",
+       "1512 nav",
+       "1512 nav_after",
+       "1522 nav",
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     },
+     {
+      "file": "reports/2026-11-19-live.md",
+      "first_tick": 99940.59,
+      "last_tick": 98961.83,
+      "kind": "live",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "0942 nav"
+      ],
+      "last_tick_equals": [
+       "1502 nav",
+       "1502 nav_after",
+       "1512 nav",
+       "1512 nav_after",
+       "1522 nav",
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     }
+    ],
+    "mismatches": []
+   },
+   "split": {
+    "prev_close_mark": 99940.59,
+    "gap": 0.0,
+    "pre_open_move": 0.0,
+    "in_session_move": -978.76,
+    "close_to_close": -978.76
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "mandate": "min",
+   "close_et": "16:00",
+   "official_close": 100878.44,
+   "official_close_note": "Flat from 15:32 ET (FLATTEN verify 15:32:42); all cash, so this is also the 16:00 value.",
+   "runs": [
+    {
+     "hhmm": "0932",
+     "t_et": "09:32",
+     "t_after_et": "09:33",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 98961.83,
+     "nav_after": 98961.83,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0942",
+     "t_et": "09:42",
+     "t_after_et": "09:45",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98961.83,
+     "nav_after": 99007.94,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0952",
+     "t_et": "09:52",
+     "t_after_et": "09:55",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98695.54,
+     "nav_after": 98559.22,
+     "positions": [
+      {
+       "sym": "NVDA",
+       "qty": -284,
+       "price": 140.42
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39879.28
+    },
+    {
+     "hhmm": "1002",
+     "t_et": "10:02",
+     "t_after_et": "10:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98388.82,
+     "nav_after": 98439.52,
+     "positions": [
+      {
+       "sym": "NVDA",
+       "qty": -284,
+       "price": 141.65
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 40228.6
+    },
+    {
+     "hhmm": "1012",
+     "t_et": "10:12",
+     "t_after_et": "10:15",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98439.52,
+     "nav_after": 98439.52,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1022",
+     "t_et": "10:22",
+     "t_after_et": "10:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98439.52,
+     "nav_after": 98670.74,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1032",
+     "t_et": "10:32",
+     "t_after_et": "10:35",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98774.09,
+     "nav_after": 98744.94,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 265,
+       "price": 74.85
+      }
+     ],
+     "gross_long": 19835.25,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1042",
+     "t_et": "10:42",
+     "t_after_et": "10:45",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98858.36,
+     "nav_after": 99094.05,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 265,
+       "price": 75.2
+      }
+     ],
+     "gross_long": 19928.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1052",
+     "t_et": "10:52",
+     "t_after_et": "10:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 98830.52,
+     "nav_after": 98956.08,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 415,
+       "price": 75.215
+      }
+     ],
+     "gross_long": 31214.23,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1102",
+     "t_et": "11:02",
+     "t_after_et": "11:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99282.03,
+     "nav_after": 99321.95,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 265,
+       "price": 76.77
+      }
+     ],
+     "gross_long": 20344.05,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1112",
+     "t_et": "11:12",
+     "t_after_et": "11:15",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99009.58,
+     "nav_after": 99082.39,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 175,
+       "price": 74.99
+      }
+     ],
+     "gross_long": 13123.25,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1122",
+     "t_et": "11:22",
+     "t_after_et": "11:23",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99439.89,
+     "nav_after": 99439.89,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 275,
+       "price": 76.4
+      }
+     ],
+     "gross_long": 21010.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1132",
+     "t_et": "11:32",
+     "t_after_et": "11:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99761.64,
+     "nav_after": 99761.64,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 275,
+       "price": 77.7
+      }
+     ],
+     "gross_long": 21367.5,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1142",
+     "t_et": "11:42",
+     "t_after_et": "11:44",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 99915.36,
+     "nav_after": 100020.14,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 275,
+       "price": 78.17
+      }
+     ],
+     "gross_long": 21496.75,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1152",
+     "t_et": "11:52",
+     "t_after_et": "11:53",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100035.26,
+     "nav_after": 100124.64,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 275,
+       "price": 78.65
+      }
+     ],
+     "gross_long": 21628.75,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1202",
+     "t_et": "12:02",
+     "t_after_et": "12:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100292.39,
+     "nav_after": 100389.52,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 275,
+       "price": 79.61
+      }
+     ],
+     "gross_long": 21892.75,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1212",
+     "t_et": "12:12",
+     "t_after_et": "12:13",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100219.52,
+     "nav_after": 100219.52,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -200,
+       "price": 85.105
+      },
+      {
+       "sym": "SOXS",
+       "qty": 100,
+       "price": 79.0
+      }
+     ],
+     "gross_long": 7900.0,
+     "gross_short": 17021.0
+    },
+    {
+     "hhmm": "1222",
+     "t_et": "12:22",
+     "t_after_et": "12:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100466.52,
+     "nav_after": 100334.52,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -200,
+       "price": 84.49
+      },
+      {
+       "sym": "SOXS",
+       "qty": 100,
+       "price": 80.16
+      }
+     ],
+     "gross_long": 8016.0,
+     "gross_short": 16898.0
+    },
+    {
+     "hhmm": "1232",
+     "t_et": "12:32",
+     "t_after_et": "12:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100266.02,
+     "nav_after": 100282.02,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 50,
+       "price": 79.342
+      },
+      {
+       "sym": "ANT",
+       "qty": -200,
+       "price": 85.13
+      }
+     ],
+     "gross_long": 3967.1,
+     "gross_short": 17026.0
+    },
+    {
+     "hhmm": "1242",
+     "t_et": "12:42",
+     "t_after_et": "12:43",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100575.02,
+     "nav_after": 100575.02,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 50,
+       "price": 79.3
+      },
+      {
+       "sym": "ANT",
+       "qty": -200,
+       "price": 83.61
+      }
+     ],
+     "gross_long": 3965.0,
+     "gross_short": 16722.0
+    },
+    {
+     "hhmm": "1252",
+     "t_et": "12:52",
+     "t_after_et": "12:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100520.62,
+     "nav_after": 100581.13,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 50,
+       "price": 79.42
+      },
+      {
+       "sym": "ANT",
+       "qty": -200,
+       "price": 83.93
+      }
+     ],
+     "gross_long": 3971.0,
+     "gross_short": 16786.0
+    },
+    {
+     "hhmm": "1302",
+     "t_et": "13:02",
+     "t_after_et": "13:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100462.03,
+     "nav_after": 100473.53,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": -100,
+       "price": 84.77
+      },
+      {
+       "sym": "SOXS",
+       "qty": 50,
+       "price": 79.92
+      }
+     ],
+     "gross_long": 3996.0,
+     "gross_short": 8477.0
+    },
+    {
+     "hhmm": "1312",
+     "t_et": "13:12",
+     "t_after_et": "13:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100491.63,
+     "nav_after": 100440.64,
+     "positions": [
+      {
+       "sym": "SOXS",
+       "qty": 50,
+       "price": 80.28
+      },
+      {
+       "sym": "ANT",
+       "qty": -100,
+       "price": 84.68
+      }
+     ],
+     "gross_long": 4014.0,
+     "gross_short": 8468.0
+    },
+    {
+     "hhmm": "1322",
+     "t_et": "13:22",
+     "t_after_et": "13:25",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100440.64,
+     "nav_after": 100455.63,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1332",
+     "t_et": "13:32",
+     "t_after_et": "13:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100553.13,
+     "nav_after": 100548.58,
+     "positions": [
+      {
+       "sym": "AVGO",
+       "qty": -65,
+       "price": 306.82
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 19943.3
+    },
+    {
+     "hhmm": "1342",
+     "t_et": "13:42",
+     "t_after_et": "13:44",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100570.68,
+     "nav_after": 100573.0,
+     "positions": [
+      {
+       "sym": "AVGO",
+       "qty": -65,
+       "price": 306.705
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 19935.83
+    },
+    {
+     "hhmm": "1352",
+     "t_et": "13:52",
+     "t_after_et": "13:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100528.12,
+     "nav_after": 100452.54,
+     "positions": [
+      {
+       "sym": "AVGO",
+       "qty": -33,
+       "price": 307.47
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 10146.51
+    },
+    {
+     "hhmm": "1402",
+     "t_et": "14:02",
+     "t_after_et": "14:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100441.24,
+     "nav_after": 100450.42,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": 300,
+       "price": 86.89
+      },
+      {
+       "sym": "AVGO",
+       "qty": -33,
+       "price": 306.83
+      }
+     ],
+     "gross_long": 26067.0,
+     "gross_short": 10125.39
+    },
+    {
+     "hhmm": "1412",
+     "t_et": "14:12",
+     "t_after_et": "14:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100691.96,
+     "nav_after": 100640.28,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": 300,
+       "price": 87.7
+      },
+      {
+       "sym": "AVGO",
+       "qty": -33,
+       "price": 306.505
+      }
+     ],
+     "gross_long": 26310.0,
+     "gross_short": 10114.67
+    },
+    {
+     "hhmm": "1422",
+     "t_et": "14:22",
+     "t_after_et": "14:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100687.1,
+     "nav_after": 100686.65,
+     "positions": [
+      {
+       "sym": "AVGO",
+       "qty": -65,
+       "price": 306.18
+      },
+      {
+       "sym": "QQQ",
+       "qty": -40,
+       "price": 617.69
+      },
+      {
+       "sym": "ANT",
+       "qty": 300,
+       "price": 87.68
+      }
+     ],
+     "gross_long": 26304.0,
+     "gross_short": 44609.3
+    },
+    {
+     "hhmm": "1432",
+     "t_et": "14:32",
+     "t_after_et": "14:36",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100882.61,
+     "nav_after": 100870.86,
+     "positions": [
+      {
+       "sym": "ANT",
+       "qty": 150,
+       "price": 87.055
+      },
+      {
+       "sym": "AVGO",
+       "qty": -65,
+       "price": 303.825
+      },
+      {
+       "sym": "QQQ",
+       "qty": -40,
+       "price": 613.25
+      }
+     ],
+     "gross_long": 13058.25,
+     "gross_short": 44278.63
+    },
+    {
+     "hhmm": "1442",
+     "t_et": "14:42",
+     "t_after_et": "14:45",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100845.66,
+     "nav_after": 100799.74,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -40,
+       "price": 615.46
+      },
+      {
+       "sym": "AVGO",
+       "qty": -32,
+       "price": 303.16
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 34319.52
+    },
+    {
+     "hhmm": "1452",
+     "t_et": "14:52",
+     "t_after_et": "14:52",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100877.1,
+     "nav_after": 100877.1,
+     "positions": [
+      {
+       "sym": "AVGO",
+       "qty": -32,
+       "price": 303.1
+      },
+      {
+       "sym": "QQQ",
+       "qty": -40,
+       "price": 614.702
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 34287.28
+    },
+    {
+     "hhmm": "1502",
+     "t_et": "15:02",
+     "t_after_et": "15:03",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 100799.66,
+     "nav_after": 100834.1,
+     "positions": [
+      {
+       "sym": "AVGO",
+       "qty": -32,
+       "price": 305.17
+      },
+      {
+       "sym": "QQQ",
+       "qty": -40,
+       "price": 615.25
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 34375.44
+    },
+    {
+     "hhmm": "1512",
+     "t_et": "15:12",
+     "t_after_et": "15:12",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 100917.82,
+     "nav_after": 100853.18,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -40,
+       "price": 613.13
+      },
+      {
+       "sym": "AVGO",
+       "qty": -32,
+       "price": 303.97
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 34252.24
+    },
+    {
+     "hhmm": "1522",
+     "t_et": "15:22",
+     "t_after_et": "15:23",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 100805.66,
+     "nav_after": 100878.44,
+     "positions": [
+      {
+       "sym": "AVGO",
+       "qty": -32,
+       "price": 305.04
+      },
+      {
+       "sym": "QQQ",
+       "qty": -40,
+       "price": 614.95
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 34359.28
+    },
+    {
+     "hhmm": "1532",
+     "t_et": "15:32",
+     "t_after_et": "15:32",
+     "phase": "regular",
+     "job": "V2-FLATTEN",
+     "nav": 100878.44,
+     "nav_after": 100878.44,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    }
+   ],
+   "skipped": [
+    {
+     "hhmm": "1547",
+     "why": "V2-SKIP: the date is complete: flat at 2026-11-20T20:32:42Z (FLATTEN)"
+    }
+   ],
+   "reconcile": {
+    "first_mark": {
+     "run": "0932",
+     "field": "nav",
+     "t_et": "09:32",
+     "value": 98961.83
+    },
+    "last_mark_at_close": {
+     "run": "1532",
+     "field": "nav_after",
+     "t_et": "15:32",
+     "value": 100878.44
+    },
+    "min": {
+     "run": "1002",
+     "field": "nav",
+     "t_et": "10:02",
+     "value": 98388.82
+    },
+    "max": {
+     "run": "1512",
+     "field": "nav",
+     "t_et": "15:12",
+     "value": 100917.82
+    },
+    "n_marks": 74,
+    "published": [
+     {
+      "what": "close",
+      "value": 100878.44,
+      "equals": [
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     }
+    ],
+    "day_state": {
+     "file": "state-v2/day-2026-11-20.json",
+     "nav_day_start": 98961.83,
+     "nav_last": 100878.44,
+     "flat_at": "2026-11-20T20:32:42Z",
+     "nav_day_start_equals": [
+      "0932 nav",
+      "0932 nav_after",
+      "0942 nav"
+     ],
+     "nav_last_equals": [
+      "1522 nav_after",
+      "1532 nav",
+      "1532 nav_after"
+     ]
+    },
+    "reporter": [
+     {
+      "file": "reports/2026-11-20.md",
+      "first_tick": 98961.83,
+      "last_tick": 100878.44,
+      "kind": "final",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "0942 nav"
+      ],
+      "last_tick_equals": [
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     },
+     {
+      "file": "reports/2026-11-20-live.md",
+      "first_tick": 98961.83,
+      "last_tick": 100878.44,
+      "kind": "live",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "0942 nav"
+      ],
+      "last_tick_equals": [
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     }
+    ],
+    "mismatches": []
+   },
+   "split": {
+    "prev_close_mark": 98961.83,
+    "gap": 0.0,
+    "pre_open_move": 0.0,
+    "in_session_move": 1916.61,
+    "close_to_close": 1916.61
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "mandate": "min",
+   "close_et": "16:00",
+   "official_close": 100678.85,
+   "official_close_note": "Flat from 15:32 ET (FLATTEN verify 15:32:40); all cash, so this is also the 16:00 value.",
+   "runs": [
+    {
+     "hhmm": "0932",
+     "t_et": "09:32",
+     "t_after_et": "09:33",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 100878.44,
+     "nav_after": 100878.44,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0942",
+     "t_et": "09:42",
+     "t_after_et": "09:43",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100878.44,
+     "nav_after": 100878.44,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0952",
+     "t_et": "09:52",
+     "t_after_et": "09:53",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100878.44,
+     "nav_after": 100878.44,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1002",
+     "t_et": "10:02",
+     "t_after_et": "10:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100878.44,
+     "nav_after": 100873.79,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1012",
+     "t_et": "10:12",
+     "t_after_et": "10:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100915.7,
+     "nav_after": 100964.5,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 650.96
+      }
+     ],
+     "gross_long": 39708.56,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1022",
+     "t_et": "10:22",
+     "t_after_et": "10:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101206.06,
+     "nav_after": 101203.31,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 655.76
+      }
+     ],
+     "gross_long": 40001.36,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1032",
+     "t_et": "10:32",
+     "t_after_et": "10:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101287.19,
+     "nav_after": 101195.08,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 657.15
+      }
+     ],
+     "gross_long": 40086.15,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1042",
+     "t_et": "10:42",
+     "t_after_et": "10:43",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101165.19,
+     "nav_after": 101165.19,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 655.17
+      }
+     ],
+     "gross_long": 39965.37,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1052",
+     "t_et": "10:52",
+     "t_after_et": "10:53",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100985.24,
+     "nav_after": 100941.93,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 652.17
+      }
+     ],
+     "gross_long": 39782.37,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1102",
+     "t_et": "11:02",
+     "t_after_et": "11:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100921.98,
+     "nav_after": 100891.59,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 651.14
+      }
+     ],
+     "gross_long": 39719.54,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1112",
+     "t_et": "11:12",
+     "t_after_et": "11:15",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100947.69,
+     "nav_after": 100956.86,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 30,
+       "price": 652.481
+      }
+     ],
+     "gross_long": 19574.43,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1122",
+     "t_et": "11:22",
+     "t_after_et": "11:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100956.86,
+     "nav_after": 100956.46,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1132",
+     "t_et": "11:32",
+     "t_after_et": "11:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100930.86,
+     "nav_after": 100933.66,
+     "positions": [
+      {
+       "sym": "DIA",
+       "qty": 80,
+       "price": 496.495
+      }
+     ],
+     "gross_long": 39719.6,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1142",
+     "t_et": "11:42",
+     "t_after_et": "11:44",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100716.06,
+     "nav_after": 100745.45,
+     "positions": [
+      {
+       "sym": "DIA",
+       "qty": 80,
+       "price": 493.81
+      }
+     ],
+     "gross_long": 39504.8,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1152",
+     "t_et": "11:52",
+     "t_after_et": "11:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100745.45,
+     "nav_after": 100745.45,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1202",
+     "t_et": "12:02",
+     "t_after_et": "12:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100745.45,
+     "nav_after": 100781.06,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1212",
+     "t_et": "12:12",
+     "t_after_et": "12:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100775.57,
+     "nav_after": 100801.8,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 651.7
+      }
+     ],
+     "gross_long": 39753.7,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1222",
+     "t_et": "12:22",
+     "t_after_et": "12:22",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100735.92,
+     "nav_after": 100735.92,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 651.01
+      }
+     ],
+     "gross_long": 39711.61,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1232",
+     "t_et": "12:32",
+     "t_after_et": "12:33",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100794.18,
+     "nav_after": 100794.18,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 652.005
+      }
+     ],
+     "gross_long": 39772.31,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1242",
+     "t_et": "12:42",
+     "t_after_et": "12:45",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100671.87,
+     "nav_after": 100650.49,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 61,
+       "price": 649.97
+      }
+     ],
+     "gross_long": 39648.17,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1252",
+     "t_et": "12:52",
+     "t_after_et": "12:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100641.34,
+     "nav_after": 100604.72,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 30,
+       "price": 649.53
+      }
+     ],
+     "gross_long": 19485.9,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1302",
+     "t_et": "13:02",
+     "t_after_et": "13:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100558.61,
+     "nav_after": 100663.01,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 460.03
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 40022.61
+    },
+    {
+     "hhmm": "1312",
+     "t_et": "13:12",
+     "t_after_et": "13:13",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100727.39,
+     "nav_after": 100727.39,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 458.23
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39866.01
+    },
+    {
+     "hhmm": "1322",
+     "t_et": "13:22",
+     "t_after_et": "13:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100601.24,
+     "nav_after": 100521.2,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 459.67
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39991.29
+    },
+    {
+     "hhmm": "1332",
+     "t_et": "13:32",
+     "t_after_et": "13:33",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100609.94,
+     "nav_after": 100609.94,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 459.62
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39986.94
+    },
+    {
+     "hhmm": "1342",
+     "t_et": "13:42",
+     "t_after_et": "13:43",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100763.49,
+     "nav_after": 100763.49,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 457.805
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39829.04
+    },
+    {
+     "hhmm": "1352",
+     "t_et": "13:52",
+     "t_after_et": "13:53",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100814.39,
+     "nav_after": 100814.39,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 457.22
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39778.14
+    },
+    {
+     "hhmm": "1402",
+     "t_et": "14:02",
+     "t_after_et": "14:03",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100750.01,
+     "nav_after": 100750.01,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 457.945
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39841.22
+    },
+    {
+     "hhmm": "1412",
+     "t_et": "14:12",
+     "t_after_et": "14:14",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100745.66,
+     "nav_after": 100656.04,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -87,
+       "price": 457.975
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 39843.83
+    },
+    {
+     "hhmm": "1422",
+     "t_et": "14:22",
+     "t_after_et": "14:24",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100645.04,
+     "nav_after": 100689.04,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -44,
+       "price": 459.14
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 20202.16
+    },
+    {
+     "hhmm": "1432",
+     "t_et": "14:32",
+     "t_after_et": "14:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100688.6,
+     "nav_after": 100691.22,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -44,
+       "price": 458.2
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 20160.8
+    },
+    {
+     "hhmm": "1442",
+     "t_et": "14:42",
+     "t_after_et": "14:44",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100691.22,
+     "nav_after": 100691.22,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1452",
+     "t_et": "14:52",
+     "t_after_et": "14:54",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100679.84,
+     "nav_after": 100678.85,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -60,
+       "price": 455.71
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 27342.6
+    },
+    {
+     "hhmm": "1502",
+     "t_et": "15:02",
+     "t_after_et": "15:02",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 100678.85,
+     "nav_after": 100678.85,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1512",
+     "t_et": "15:12",
+     "t_after_et": "15:13",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 100678.85,
+     "nav_after": 100678.85,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1522",
+     "t_et": "15:22",
+     "t_after_et": "15:22",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 100678.85,
+     "nav_after": 100678.85,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1532",
+     "t_et": "15:32",
+     "t_after_et": "15:32",
+     "phase": "regular",
+     "job": "V2-FLATTEN",
+     "nav": 100678.85,
+     "nav_after": 100678.85,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    }
+   ],
+   "skipped": [
+    {
+     "hhmm": "1547",
+     "why": "V2-SKIP: the date is complete: flat at 2026-11-23T20:32:40Z (FLATTEN)"
+    }
+   ],
+   "reconcile": {
+    "first_mark": {
+     "run": "0932",
+     "field": "nav",
+     "t_et": "09:32",
+     "value": 100878.44
+    },
+    "last_mark_at_close": {
+     "run": "1532",
+     "field": "nav_after",
+     "t_et": "15:32",
+     "value": 100678.85
+    },
+    "min": {
+     "run": "1322",
+     "field": "nav_after",
+     "t_et": "13:24",
+     "value": 100521.2
+    },
+    "max": {
+     "run": "1032",
+     "field": "nav",
+     "t_et": "10:32",
+     "value": 101287.19
+    },
+    "n_marks": 74,
+    "published": [
+     {
+      "what": "close",
+      "value": 100678.85,
+      "equals": [
+       "1452 nav_after",
+       "1502 nav",
+       "1502 nav_after",
+       "1512 nav",
+       "1512 nav_after",
+       "1522 nav",
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     }
+    ],
+    "day_state": {
+     "file": "state-v2/day-2026-11-23.json",
+     "nav_day_start": 100878.44,
+     "nav_last": 100678.85,
+     "flat_at": "2026-11-23T20:32:40Z",
+     "nav_day_start_equals": [
+      "0932 nav",
+      "0932 nav_after",
+      "0942 nav",
+      "0942 nav_after",
+      "0952 nav",
+      "0952 nav_after",
+      "1002 nav"
+     ],
+     "nav_last_equals": [
+      "1452 nav_after",
+      "1502 nav",
+      "1502 nav_after",
+      "1512 nav",
+      "1512 nav_after",
+      "1522 nav",
+      "1522 nav_after",
+      "1532 nav",
+      "1532 nav_after"
+     ]
+    },
+    "reporter": [
+     {
+      "file": "reports/2026-11-23.md",
+      "first_tick": 100878.44,
+      "last_tick": 100678.85,
+      "kind": "final",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "0942 nav",
+       "0942 nav_after",
+       "0952 nav",
+       "0952 nav_after",
+       "1002 nav"
+      ],
+      "last_tick_equals": [
+       "1452 nav_after",
+       "1502 nav",
+       "1502 nav_after",
+       "1512 nav",
+       "1512 nav_after",
+       "1522 nav",
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     },
+     {
+      "file": "reports/2026-11-23-live.md",
+      "first_tick": 100878.44,
+      "last_tick": 100678.85,
+      "kind": "live",
+      "first_tick_equals": [
+       "0932 nav",
+       "0932 nav_after",
+       "0942 nav",
+       "0942 nav_after",
+       "0952 nav",
+       "0952 nav_after",
+       "1002 nav"
+      ],
+      "last_tick_equals": [
+       "1452 nav_after",
+       "1502 nav",
+       "1502 nav_after",
+       "1512 nav",
+       "1512 nav_after",
+       "1522 nav",
+       "1522 nav_after",
+       "1532 nav",
+       "1532 nav_after"
+      ]
+     }
+    ],
+    "mismatches": []
+   },
+   "split": {
+    "prev_close_mark": 100878.44,
+    "gap": 0.0,
+    "pre_open_move": 0.0,
+    "in_session_move": -199.59,
+    "close_to_close": -199.59
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "mandate": "max",
+   "close_et": "16:00",
+   "official_close": 102047.59,
+   "official_close_note": "The 15:47 ET MANAGE_ONLY capture (MAX mandate, positions held overnight). It is not a 16:00 mark: 15:47-16:00 was not recorded.",
+   "runs": [
+    {
+     "hhmm": "0942",
+     "t_et": "09:42",
+     "t_after_et": "09:44",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100678.85,
+     "nav_after": 100725.0,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1002",
+     "t_et": "10:02",
+     "t_after_et": "10:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 100771.23,
+     "nav_after": 100832.4,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -46,
+       "price": 432.44
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 19892.24
+    },
+    {
+     "hhmm": "1032",
+     "t_et": "10:32",
+     "t_after_et": "10:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101090.4,
+     "nav_after": 101090.4,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -92,
+       "price": 427.32
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 265.84
+      }
+     ],
+     "gross_long": 37217.6,
+     "gross_short": 39313.44
+    },
+    {
+     "hhmm": "1102",
+     "t_et": "11:02",
+     "t_after_et": "11:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101434.07,
+     "nav_after": 101452.99,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -46,
+       "price": 421.39
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 265.06
+      }
+     ],
+     "gross_long": 37108.4,
+     "gross_short": 19383.94
+    },
+    {
+     "hhmm": "1132",
+     "t_et": "11:32",
+     "t_after_et": "11:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101577.74,
+     "nav_after": 101553.71,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -91,
+       "price": 420.65
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 265.54
+      }
+     ],
+     "gross_long": 37175.6,
+     "gross_short": 38279.15
+    },
+    {
+     "hhmm": "1202",
+     "t_et": "12:02",
+     "t_after_et": "12:06",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101597.02,
+     "nav_after": 101942.85,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -46,
+       "price": 422.42
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 266.245
+      }
+     ],
+     "gross_long": 37274.3,
+     "gross_short": 19431.32
+    },
+    {
+     "hhmm": "1232",
+     "t_et": "12:32",
+     "t_after_et": "12:35",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101671.03,
+     "nav_after": 101780.67,
+     "positions": [
+      {
+       "sym": "KR",
+       "qty": 170,
+       "price": 70.193
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 267.63
+      },
+      {
+       "sym": "MRNA",
+       "qty": 176,
+       "price": 225.79
+      }
+     ],
+     "gross_long": 89140.05,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1302",
+     "t_et": "13:02",
+     "t_after_et": "13:07",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101797.08,
+     "nav_after": 101870.69,
+     "positions": [
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.22
+      },
+      {
+       "sym": "SPY",
+       "qty": 52,
+       "price": 719.363
+      },
+      {
+       "sym": "MRNA",
+       "qty": 176,
+       "price": 226.385
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 267.83
+      }
+     ],
+     "gross_long": 134759.54,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1332",
+     "t_et": "13:32",
+     "t_after_et": "13:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 102269.49,
+     "nav_after": 102426.2,
+     "positions": [
+      {
+       "sym": "MRNA",
+       "qty": 176,
+       "price": 229.35
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 267.81
+      },
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.15
+      },
+      {
+       "sym": "SPY",
+       "qty": 52,
+       "price": 718.85
+      }
+     ],
+     "gross_long": 135231.95,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1402",
+     "t_et": "14:02",
+     "t_after_et": "14:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101793.64,
+     "nav_after": 101803.3,
+     "positions": [
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.26
+      },
+      {
+       "sym": "SPY",
+       "qty": 52,
+       "price": 717.63
+      },
+      {
+       "sym": "MRNA",
+       "qty": 176,
+       "price": 227.1
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 267.48
+      }
+     ],
+     "gross_long": 134757.66,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1432",
+     "t_et": "14:32",
+     "t_after_et": "14:35",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 102420.49,
+     "nav_after": 102277.92,
+     "positions": [
+      {
+       "sym": "MRNA",
+       "qty": 156,
+       "price": 228.13
+      },
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.226
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 268.04
+      }
+     ],
+     "gross_long": 93128.29,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1502",
+     "t_et": "15:02",
+     "t_after_et": "15:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101931.84,
+     "nav_after": 101883.93,
+     "positions": [
+      {
+       "sym": "MRNA",
+       "qty": 156,
+       "price": 226.24
+      },
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.16
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 266.79
+      }
+     ],
+     "gross_long": 92639.64,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1532",
+     "t_et": "15:32",
+     "t_after_et": "15:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 101977.27,
+     "nav_after": 101870.49,
+     "positions": [
+      {
+       "sym": "MRNA",
+       "qty": 78,
+       "price": 226.37
+      },
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.23
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 267.075
+      }
+     ],
+     "gross_long": 75062.91,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1547",
+     "t_et": "15:47",
+     "t_after_et": "15:47",
+     "phase": "regular",
+     "job": "V2-MANAGE_ONLY",
+     "nav": 102047.59,
+     "nav_after": 102047.59,
+     "positions": [
+      {
+       "sym": "MRNA",
+       "qty": 78,
+       "price": 227.004
+      },
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.275
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 267.18
+      }
+     ],
+     "gross_long": 75139.89,
+     "gross_short": 0.0
+    }
+   ],
+   "skipped": [],
+   "reconcile": {
+    "first_mark": {
+     "run": "0942",
+     "field": "nav",
+     "t_et": "09:42",
+     "value": 100678.85
+    },
+    "last_mark_at_close": {
+     "run": "1547",
+     "field": "nav_after",
+     "t_et": "15:47",
+     "value": 102047.59
+    },
+    "min": {
+     "run": "0942",
+     "field": "nav",
+     "t_et": "09:42",
+     "value": 100678.85
+    },
+    "max": {
+     "run": "1332",
+     "field": "nav_after",
+     "t_et": "13:34",
+     "value": 102426.2
+    },
+    "n_marks": 28,
+    "published": [
+     {
+      "what": "close",
+      "value": 102047.59,
+      "equals": [
+       "1547 nav",
+       "1547 nav_after"
+      ]
+     }
+    ],
+    "day_state": {
+     "file": "state-v2/day-2026-11-24.json",
+     "nav_day_start": 100678.85,
+     "nav_last": 102047.59,
+     "flat_at": null,
+     "nav_day_start_equals": [
+      "0942 nav"
+     ],
+     "nav_last_equals": [
+      "1547 nav",
+      "1547 nav_after"
+     ]
+    },
+    "reporter": [
+     {
+      "file": "reports/2026-11-24.md",
+      "first_tick": 100678.85,
+      "last_tick": 102047.59,
+      "kind": "final",
+      "first_tick_equals": [
+       "0942 nav"
+      ],
+      "last_tick_equals": [
+       "1547 nav",
+       "1547 nav_after"
+      ]
+     },
+     {
+      "file": "reports/2026-11-24-live.md",
+      "first_tick": 100678.85,
+      "last_tick": 101780.67,
+      "kind": "live",
+      "first_tick_equals": [
+       "0942 nav"
+      ],
+      "last_tick_equals": [
+       "1232 nav_after"
+      ]
+     }
+    ],
+    "mismatches": [
+     "reports/2026-11-24-live.md last tick 101780.67 = 1232 nav_after, not the last mark 102047.59: the live report was written after the 12:32 run, before the afternoon runs"
+    ]
+   },
+   "split": {
+    "prev_close_mark": 100678.85,
+    "gap": 0.0,
+    "pre_open_move": 0.0,
+    "in_session_move": 1368.74,
+    "close_to_close": 1368.74
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "mandate": "max",
+   "close_et": "16:00",
+   "official_close": null,
+   "official_close_note": "No close recorded. The published 104,721.72 is the guard's value after the 14:02 ET run; the 14:17 run captured the account (104,740.81) and stopped before its verify; no later run exists.",
+   "runs": [
+    {
+     "hhmm": "0855",
+     "t_et": "08:55",
+     "t_after_et": "08:58",
+     "phase": "pre",
+     "job": "V2-OPEN",
+     "nav": 103934.15,
+     "nav_after": 103911.75,
+     "positions": [
+      {
+       "sym": "MRNA",
+       "qty": 10,
+       "price": 221.0
+      },
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 70.5
+      },
+      {
+       "sym": "IWM",
+       "qty": 140,
+       "price": 263.46
+      }
+     ],
+     "gross_long": 59186.9,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0942",
+     "t_et": "09:42",
+     "t_after_et": "09:45",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 103908.35,
+     "nav_after": 103947.37,
+     "positions": [
+      {
+       "sym": "IWM",
+       "qty": 60,
+       "price": 261.42
+      },
+      {
+       "sym": "MRNA",
+       "qty": 10,
+       "price": 215.65
+      },
+      {
+       "sym": "KR",
+       "qty": 285,
+       "price": 71.0
+      }
+     ],
+     "gross_long": 38076.7,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1002",
+     "t_et": "10:02",
+     "t_after_et": "10:04",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 103737.91,
+     "nav_after": 103793.07,
+     "positions": [
+      {
+       "sym": "IWM",
+       "qty": 60,
+       "price": 262.44
+      },
+      {
+       "sym": "KR",
+       "qty": 265,
+       "price": 70.87
+      },
+      {
+       "sym": "QQQ",
+       "qty": -30,
+       "price": 617.385
+      }
+     ],
+     "gross_long": 34526.95,
+     "gross_short": 18521.55
+    },
+    {
+     "hhmm": "1017",
+     "t_et": "10:17",
+     "t_after_et": "10:21",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104213.61,
+     "nav_after": 104300.82,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -30,
+       "price": 399.485
+      },
+      {
+       "sym": "ORCL",
+       "qty": -58,
+       "price": 100.27
+      },
+      {
+       "sym": "QQQ",
+       "qty": -30,
+       "price": 612.75
+      },
+      {
+       "sym": "IWM",
+       "qty": 60,
+       "price": 261.88
+      }
+     ],
+     "gross_long": 15712.8,
+     "gross_short": 36182.71
+    },
+    {
+     "hhmm": "1032",
+     "t_et": "10:32",
+     "t_after_et": "10:36",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104134.33,
+     "nav_after": 103975.76,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -30,
+       "price": 400.4
+      },
+      {
+       "sym": "ORCL",
+       "qty": -58,
+       "price": 100.7
+      },
+      {
+       "sym": "QQQ",
+       "qty": -30,
+       "price": 613.16
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 36247.4
+    },
+    {
+     "hhmm": "1047",
+     "t_et": "10:47",
+     "t_after_et": "10:50",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104593.57,
+     "nav_after": 104392.58,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -30,
+       "price": 396.531
+      },
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 609.86
+      },
+      {
+       "sym": "ORCL",
+       "qty": -116,
+       "price": 100.26
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 60117.69
+    },
+    {
+     "hhmm": "1102",
+     "t_et": "11:02",
+     "t_after_et": "11:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104600.0,
+     "nav_after": 104618.04,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 609.97
+      },
+      {
+       "sym": "ORCL",
+       "qty": -116,
+       "price": 100.28
+      },
+      {
+       "sym": "SMH",
+       "qty": -60,
+       "price": 397.09
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 72056.08
+    },
+    {
+     "hhmm": "1117",
+     "t_et": "11:17",
+     "t_after_et": "11:19",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104810.64,
+     "nav_after": 104808.65,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -60,
+       "price": 395.6
+      },
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 609.28
+      },
+      {
+       "sym": "ORCL",
+       "qty": -116,
+       "price": 99.69
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 71856.84
+    },
+    {
+     "hhmm": "1132",
+     "t_et": "11:32",
+     "t_after_et": "11:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104622.79,
+     "nav_after": 104622.79,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -90,
+       "price": 396.135
+      },
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 610.49
+      },
+      {
+       "sym": "ORCL",
+       "qty": -116,
+       "price": 100.17
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 83901.27
+    },
+    {
+     "hhmm": "1147",
+     "t_et": "11:47",
+     "t_after_et": "11:50",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104644.98,
+     "nav_after": 104741.9,
+     "positions": [
+      {
+       "sym": "ORCL",
+       "qty": -116,
+       "price": 100.135
+      },
+      {
+       "sym": "SMH",
+       "qty": -90,
+       "price": 396.14
+      },
+      {
+       "sym": "QQQ",
+       "qty": -60,
+       "price": 611.11
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 83934.86
+    },
+    {
+     "hhmm": "1202",
+     "t_et": "12:02",
+     "t_after_et": "12:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104041.73,
+     "nav_after": 103864.1,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": -30,
+       "price": 615.02
+      },
+      {
+       "sym": "SMH",
+       "qty": -90,
+       "price": 399.43
+      },
+      {
+       "sym": "ORCL",
+       "qty": -116,
+       "price": 101.875
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 66216.8
+    },
+    {
+     "hhmm": "1217",
+     "t_et": "12:17",
+     "t_after_et": "12:20",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 103199.9,
+     "nav_after": 102916.4,
+     "positions": [
+      {
+       "sym": "SMH",
+       "qty": -90,
+       "price": 406.37
+      },
+      {
+       "sym": "QQQ",
+       "qty": -30,
+       "price": 621.87
+      }
+     ],
+     "gross_long": 0.0,
+     "gross_short": 55229.4
+    },
+    {
+     "hhmm": "1232",
+     "t_et": "12:32",
+     "t_after_et": "12:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 102865.14,
+     "nav_after": 102906.27,
+     "positions": [
+      {
+       "sym": "SPY",
+       "qty": 55,
+       "price": 708.2
+      }
+     ],
+     "gross_long": 38951.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1247",
+     "t_et": "12:47",
+     "t_after_et": "12:51",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 103226.12,
+     "nav_after": 103265.85,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 64,
+       "price": 623.78
+      },
+      {
+       "sym": "SPY",
+       "qty": 55,
+       "price": 710.64
+      }
+     ],
+     "gross_long": 79007.12,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1302",
+     "t_et": "13:02",
+     "t_after_et": "13:05",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 103409.46,
+     "nav_after": 103370.76,
+     "positions": [
+      {
+       "sym": "IWM",
+       "qty": 90,
+       "price": 267.32
+      },
+      {
+       "sym": "QQQ",
+       "qty": 64,
+       "price": 624.946
+      },
+      {
+       "sym": "SPY",
+       "qty": 55,
+       "price": 711.73
+      }
+     ],
+     "gross_long": 103200.49,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1317",
+     "t_et": "13:17",
+     "t_after_et": "13:21",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104214.92,
+     "nav_after": 104342.93,
+     "positions": [
+      {
+       "sym": "SPY",
+       "qty": 27,
+       "price": 714.02
+      },
+      {
+       "sym": "QQQ",
+       "qty": 32,
+       "price": 627.95
+      },
+      {
+       "sym": "IWM",
+       "qty": 90,
+       "price": 268.25
+      }
+     ],
+     "gross_long": 63515.44,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1332",
+     "t_et": "13:32",
+     "t_after_et": "13:35",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104211.71,
+     "nav_after": 104233.94,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 62,
+       "price": 627.72
+      },
+      {
+       "sym": "IWM",
+       "qty": 149,
+       "price": 268.07
+      },
+      {
+       "sym": "SPY",
+       "qty": 14,
+       "price": 713.675
+      }
+     ],
+     "gross_long": 88852.52,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1347",
+     "t_et": "13:47",
+     "t_after_et": "13:50",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104623.83,
+     "nav_after": 104668.58,
+     "positions": [
+      {
+       "sym": "IWM",
+       "qty": 104,
+       "price": 269.275
+      },
+      {
+       "sym": "QQQ",
+       "qty": 30,
+       "price": 632.04
+      },
+      {
+       "sym": "SPY",
+       "qty": 14,
+       "price": 717.24
+      }
+     ],
+     "gross_long": 57007.16,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1402",
+     "t_et": "14:02",
+     "t_after_et": "14:08",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 104517.38,
+     "nav_after": 104721.72,
+     "positions": [
+      {
+       "sym": "IWM",
+       "qty": 134,
+       "price": 268.78
+      },
+      {
+       "sym": "QQQ",
+       "qty": 55,
+       "price": 631.67
+      },
+      {
+       "sym": "SPY",
+       "qty": 14,
+       "price": 716.265
+      }
+     ],
+     "gross_long": 80786.08,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1417",
+     "t_et": "14:17",
+     "t_after_et": null,
+     "phase": "regular",
+     "job": "STOP-unfinished",
+     "nav": 104740.81,
+     "nav_after": null,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 63,
+       "price": 633.64
+      },
+      {
+       "sym": "IWM",
+       "qty": 148,
+       "price": 269.51
+      },
+      {
+       "sym": "SPY",
+       "qty": 55,
+       "price": 717.36
+      }
+     ],
+     "gross_long": 119261.6,
+     "gross_short": 0.0,
+     "note": "STOP-unfinished: the run began and has not finished"
+    }
+   ],
+   "skipped": [
+    {
+     "hhmm": "1432",
+     "why": "no run folder in the export: inferred 15-minute slot after 14:17; no run is recorded after the 14:17 capture"
+    },
+    {
+     "hhmm": "1447",
+     "why": "no run folder in the export: inferred 15-minute slot after 14:17; no run is recorded after the 14:17 capture"
+    },
+    {
+     "hhmm": "1502",
+     "why": "no run folder in the export: inferred 15-minute slot after 14:17; no run is recorded after the 14:17 capture"
+    },
+    {
+     "hhmm": "1517",
+     "why": "no run folder in the export: inferred 15-minute slot after 14:17; no run is recorded after the 14:17 capture"
+    },
+    {
+     "hhmm": "1532",
+     "why": "no run folder in the export: inferred 15-minute slot after 14:17; no run is recorded after the 14:17 capture"
+    },
+    {
+     "hhmm": "1547",
+     "why": "no run folder in the export: inferred 15-minute slot after 14:17; no run is recorded after the 14:17 capture"
+    }
+   ],
+   "reconcile": {
+    "first_mark": {
+     "run": "0855",
+     "field": "nav",
+     "t_et": "08:55",
+     "value": 103934.15
+    },
+    "last_mark_at_close": {
+     "run": "1417",
+     "field": "nav",
+     "t_et": "14:17",
+     "value": 104740.81
+    },
+    "min": {
+     "run": "1232",
+     "field": "nav",
+     "t_et": "12:32",
+     "value": 102865.14
+    },
+    "max": {
+     "run": "1117",
+     "field": "nav",
+     "t_et": "11:17",
+     "value": 104810.64
+    },
+    "n_marks": 39,
+    "published": [
+     {
+      "what": "last recorded value, 14:02 ET run",
+      "value": 104721.72,
+      "equals": [
+       "1402 nav_after"
+      ]
+     }
+    ],
+    "day_state": {
+     "file": "state-v2/day-2026-11-25.json",
+     "nav_day_start": 103934.15,
+     "nav_last": 104721.72,
+     "flat_at": null,
+     "nav_day_start_equals": [
+      "0855 nav"
+     ],
+     "nav_last_equals": [
+      "1402 nav_after"
+     ]
+    },
+    "reporter": [
+     {
+      "file": "reports/2026-11-25-live.md",
+      "first_tick": 103934.15,
+      "last_tick": 102906.27,
+      "kind": "live",
+      "first_tick_equals": [
+       "0855 nav"
+      ],
+      "last_tick_equals": [
+       "1232 nav_after"
+      ]
+     }
+    ],
+    "mismatches": [
+     "state-v2 nav_last 104721.72 = 1402 nav_after, not the last mark 104740.81 (1417 nav): the guard last wrote nav_last at the 14:02 verify; the 14:17 run captured the account but stopped before its verify (STOP-unfinished)",
+     "reports/2026-11-25-live.md last tick 102906.27 = 1232 nav_after, not the last mark 104740.81: the live report was written after the 12:32 run; no final 25 Nov report exists"
+    ]
+   },
+   "split": {
+    "prev_close_mark": 102047.59,
+    "gap": 1886.56,
+    "pre_open_move": -22.4,
+    "in_session_move": 829.06,
+    "close_to_close": 2693.22,
+    "estimate_pre_open_mark_to_open": {
+     "value": 104.25,
+     "missing": [],
+     "from": {
+      "run": "0855",
+      "field": "nav_after",
+      "t_et": "08:58",
+      "value": 103911.75
+     },
+     "how": "book at the last pre-09:30 mark x (official open - its price); working orders may have filled first"
+    }
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "mandate": "max",
+   "close_et": "13:00",
+   "official_close": 106248.43,
+   "official_close_note": "Guard's value after the 12:32 flatten (flat from 12:33 ET); all cash, so this is also the 13:00 close.",
+   "runs": [
+    {
+     "hhmm": "0704",
+     "t_et": "07:04",
+     "t_after_et": "07:07",
+     "phase": "pre",
+     "job": "V2-OPEN",
+     "nav": 106457.78,
+     "nav_after": 106435.33,
+     "positions": [
+      {
+       "sym": "SPY",
+       "qty": 41,
+       "price": 727.61
+      },
+      {
+       "sym": "QQQ",
+       "qty": 33,
+       "price": 646.751
+      },
+      {
+       "sym": "IWM",
+       "qty": 148,
+       "price": 272.44
+      }
+     ],
+     "gross_long": 91495.91,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0855",
+     "t_et": "08:55",
+     "t_after_et": "08:57",
+     "phase": "pre",
+     "job": "V2-OPEN",
+     "nav": 106548.07,
+     "nav_after": 106517.06,
+     "positions": [
+      {
+       "sym": "SPY",
+       "qty": 41,
+       "price": 728.205
+      },
+      {
+       "sym": "QQQ",
+       "qty": 33,
+       "price": 648.81
+      }
+     ],
+     "gross_long": 51267.14,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "0942",
+     "t_et": "09:42",
+     "t_after_et": "09:44",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 105949.77,
+     "nav_after": 105944.58,
+     "positions": [
+      {
+       "sym": "SPY",
+       "qty": 41,
+       "price": 721.44
+      },
+      {
+       "sym": "QQQ",
+       "qty": 33,
+       "price": 638.72
+      }
+     ],
+     "gross_long": 50656.8,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1032",
+     "t_et": "10:32",
+     "t_after_et": "10:34",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 105944.58,
+     "nav_after": 105967.09,
+     "positions": [],
+     "gross_long": 0.0,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1132",
+     "t_et": "11:32",
+     "t_after_et": "11:35",
+     "phase": "regular",
+     "job": "V2-OPEN",
+     "nav": 106180.12,
+     "nav_after": 106257.87,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 62,
+       "price": 645.466
+      }
+     ],
+     "gross_long": 40018.89,
+     "gross_short": 0.0
+    },
+    {
+     "hhmm": "1232",
+     "t_et": "12:32",
+     "t_after_et": "12:33",
+     "phase": "regular",
+     "job": "V2-FLATTEN",
+     "nav": 106248.5,
+     "nav_after": 106248.43,
+     "positions": [
+      {
+       "sym": "QQQ",
+       "qty": 31,
+       "price": 646.67
+      }
+     ],
+     "gross_long": 20046.77,
+     "gross_short": 0.0
+    }
+   ],
+   "skipped": [
+    {
+     "hhmm": "1252",
+     "why": "V2-SKIP: the date is complete: flat at 2026-11-27T17:33:34Z (FLATTEN)"
+    }
+   ],
+   "reconcile": {
+    "first_mark": {
+     "run": "0704",
+     "field": "nav",
+     "t_et": "07:04",
+     "value": 106457.78
+    },
+    "last_mark_at_close": {
+     "run": "1232",
+     "field": "nav_after",
+     "t_et": "12:33",
+     "value": 106248.43
+    },
+    "min": {
+     "run": "0942",
+     "field": "nav_after",
+     "t_et": "09:44",
+     "value": 105944.58
+    },
+    "max": {
+     "run": "0855",
+     "field": "nav",
+     "t_et": "08:55",
+     "value": 106548.07
+    },
+    "n_marks": 12,
+    "published": [
+     {
+      "what": "close",
+      "value": 106248.43,
+      "equals": [
+       "1232 nav_after"
+      ]
+     },
+     {
+      "what": "day start, 07:04 ET",
+      "value": 106457.78,
+      "equals": [
+       "0704 nav"
+      ]
+     }
+    ],
+    "day_state": {
+     "file": "state-v2/day-2026-11-27.json",
+     "nav_day_start": 106457.78,
+     "nav_last": 106248.43,
+     "flat_at": "2026-11-27T17:33:34Z",
+     "nav_day_start_equals": [
+      "0704 nav"
+     ],
+     "nav_last_equals": [
+      "1232 nav_after"
+     ]
+    },
+    "reporter": [
+     {
+      "file": "reports/2026-11-27.md",
+      "first_tick": 106457.78,
+      "last_tick": 106248.43,
+      "kind": "final",
+      "first_tick_equals": [
+       "0704 nav"
+      ],
+      "last_tick_equals": [
+       "1232 nav_after"
+      ]
+     }
+    ],
+    "mismatches": []
+   },
+   "split": {
+    "prev_close_mark": 104740.81,
+    "gap": 1716.97,
+    "pre_open_move": 59.28,
+    "in_session_move": -268.63,
+    "close_to_close": 1507.62,
+    "estimate_pre_open_mark_to_open": {
+     "value": -179.25,
+     "missing": [],
+     "from": {
+      "run": "0855",
+      "field": "nav_after",
+      "t_et": "08:57",
+      "value": 106517.06
+     },
+     "how": "book at the last pre-09:30 mark x (official open - its price); working orders may have filled first"
+    }
+   }
+  }
+ ],
+ "gaps": [
+  {
+   "from": {
+    "date": "2026-11-18",
+    "run": "1547",
+    "field": "nav_after",
+    "t_et": "15:48",
+    "value": 99940.59
+   },
+   "to": {
+    "date": "2026-11-19",
+    "run": "0932",
+    "field": "nav",
+    "t_et": "09:32",
+    "value": 99940.59
+   },
+   "mandate_to": "min",
+   "gap": 0.0,
+   "desk_flat": true,
+   "windows": [
+    {
+     "date": "2026-11-18",
+     "from": "15:48",
+     "to": "16:00",
+     "kind": "regular session, not recorded"
+    },
+    {
+     "date": "2026-11-18",
+     "from": "16:00",
+     "to": "20:00",
+     "kind": "post-market"
+    },
+    {
+     "date": "2026-11-18",
+     "from": "20:00",
+     "to": "24:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-19",
+     "from": "00:00",
+     "to": "04:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-19",
+     "from": "04:00",
+     "to": "09:30",
+     "kind": "pre-market"
+    },
+    {
+     "date": "2026-11-19",
+     "from": "09:30",
+     "to": "09:32",
+     "kind": "regular session before the first run"
+    }
+   ],
+   "pre_open_move": null,
+   "pre_open_to": null,
+   "note": "Desk flat over the whole window; index moves are market data only.",
+   "index": {
+    "SPY": {
+     "at_prev_mark": {
+      "price": 730.56,
+      "t_et": "15:48",
+      "from": "1547 after/quotes.json"
+     },
+     "prev_close": 730.2,
+     "prev_close_from": "2026-11-19 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 739.335,
+      "t_et": "09:32",
+      "from": "0932 captures/quotes.json"
+     },
+     "next_open": 737.54,
+     "pct_mark_to_mark": 1.201,
+     "pct_mark_to_close": -0.049,
+     "pct_close_to_next_first_mark": 1.251,
+     "pct_close_to_next_open": 1.005
+    },
+    "QQQ": {
+     "at_prev_mark": {
+      "price": 658.9875,
+      "t_et": "15:48",
+      "from": "1547 after/quotes.json"
+     },
+     "prev_close": 659.51,
+     "prev_close_from": "2026-11-19 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 673.49,
+      "t_et": "09:32",
+      "from": "0932 captures/quotes.json"
+     },
+     "next_open": 670.78,
+     "pct_mark_to_mark": 2.201,
+     "pct_mark_to_close": 0.079,
+     "pct_close_to_next_first_mark": 2.12,
+     "pct_close_to_next_open": 1.709
+    },
+    "IWM": {
+     "at_prev_mark": {
+      "price": 270.115,
+      "t_et": "15:48",
+      "from": "1547 after/quotes.json"
+     },
+     "prev_close": 270.12,
+     "prev_close_from": "2026-11-19 regular-session quote prev_close",
+     "at_next_first_mark": null,
+     "next_open": 271.02,
+     "pct_mark_to_mark": null,
+     "pct_mark_to_close": 0.002,
+     "pct_close_to_next_first_mark": null,
+     "pct_close_to_next_open": 0.333
+    }
+   }
+  },
+  {
+   "from": {
+    "date": "2026-11-19",
+    "run": "1532",
+    "field": "nav_after",
+    "t_et": "15:32",
+    "value": 98961.83
+   },
+   "to": {
+    "date": "2026-11-20",
+    "run": "0932",
+    "field": "nav",
+    "t_et": "09:32",
+    "value": 98961.83
+   },
+   "mandate_to": "min",
+   "gap": 0.0,
+   "desk_flat": true,
+   "windows": [
+    {
+     "date": "2026-11-19",
+     "from": "15:32",
+     "to": "16:00",
+     "kind": "regular session, not recorded"
+    },
+    {
+     "date": "2026-11-19",
+     "from": "16:00",
+     "to": "20:00",
+     "kind": "post-market"
+    },
+    {
+     "date": "2026-11-19",
+     "from": "20:00",
+     "to": "24:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-20",
+     "from": "00:00",
+     "to": "04:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-20",
+     "from": "04:00",
+     "to": "09:30",
+     "kind": "pre-market"
+    },
+    {
+     "date": "2026-11-20",
+     "from": "09:30",
+     "to": "09:32",
+     "kind": "regular session before the first run"
+    }
+   ],
+   "pre_open_move": null,
+   "pre_open_to": null,
+   "note": "Desk flat over the whole window; index moves are market data only.",
+   "index": {
+    "SPY": {
+     "at_prev_mark": {
+      "price": 716.945,
+      "t_et": "15:32",
+      "from": "1532 captures/quotes.json"
+     },
+     "prev_close": 715.87,
+     "prev_close_from": "2026-11-20 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 712.44,
+      "t_et": "09:32",
+      "from": "0932 captures/quotes.json"
+     },
+     "next_open": 713.4,
+     "pct_mark_to_mark": -0.628,
+     "pct_mark_to_close": -0.15,
+     "pct_close_to_next_first_mark": -0.479,
+     "pct_close_to_next_open": -0.345
+    },
+    "QQQ": {
+     "at_prev_mark": {
+      "price": 645.9,
+      "t_et": "15:32",
+      "from": "1532 captures/quotes.json"
+     },
+     "prev_close": 645.04,
+     "prev_close_from": "2026-11-20 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 636.14,
+      "t_et": "09:32",
+      "from": "0932 captures/quotes.json"
+     },
+     "next_open": 638.47,
+     "pct_mark_to_mark": -1.511,
+     "pct_mark_to_close": -0.133,
+     "pct_close_to_next_first_mark": -1.38,
+     "pct_close_to_next_open": -1.019
+    },
+    "IWM": {
+     "at_prev_mark": null,
+     "prev_close": 264.22,
+     "prev_close_from": "2026-11-20 regular-session quote prev_close",
+     "at_next_first_mark": null,
+     "next_open": 263.21,
+     "pct_mark_to_mark": null,
+     "pct_mark_to_close": null,
+     "pct_close_to_next_first_mark": null,
+     "pct_close_to_next_open": -0.382
+    }
+   }
+  },
+  {
+   "from": {
+    "date": "2026-11-20",
+    "run": "1532",
+    "field": "nav_after",
+    "t_et": "15:32",
+    "value": 100878.44
+   },
+   "to": {
+    "date": "2026-11-23",
+    "run": "0932",
+    "field": "nav",
+    "t_et": "09:32",
+    "value": 100878.44
+   },
+   "mandate_to": "min",
+   "gap": 0.0,
+   "desk_flat": true,
+   "windows": [
+    {
+     "date": "2026-11-20",
+     "from": "15:32",
+     "to": "16:00",
+     "kind": "regular session, not recorded"
+    },
+    {
+     "date": "2026-11-20",
+     "from": "16:00",
+     "to": "20:00",
+     "kind": "post-market"
+    },
+    {
+     "date": "2026-11-20",
+     "from": "20:00",
+     "to": "24:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-21",
+     "from": "00:00",
+     "to": "24:00",
+     "kind": "weekend, market shut"
+    },
+    {
+     "date": "2026-11-22",
+     "from": "00:00",
+     "to": "24:00",
+     "kind": "weekend, market shut"
+    },
+    {
+     "date": "2026-11-23",
+     "from": "00:00",
+     "to": "04:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-23",
+     "from": "04:00",
+     "to": "09:30",
+     "kind": "pre-market"
+    },
+    {
+     "date": "2026-11-23",
+     "from": "09:30",
+     "to": "09:32",
+     "kind": "regular session before the first run"
+    }
+   ],
+   "pre_open_move": null,
+   "pre_open_to": null,
+   "note": "Desk flat over the whole window; index moves are market data only.",
+   "index": {
+    "SPY": {
+     "at_prev_mark": {
+      "price": 691.39,
+      "t_et": "15:32",
+      "from": "1532 captures/quotes.json"
+     },
+     "prev_close": 689.81,
+     "prev_close_from": "2026-11-23 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 721.2,
+      "t_et": "09:32",
+      "from": "0932 captures/quotes.json"
+     },
+     "next_open": 723.99,
+     "pct_mark_to_mark": 4.312,
+     "pct_mark_to_close": -0.229,
+     "pct_close_to_next_first_mark": 4.551,
+     "pct_close_to_next_open": 4.955
+    },
+    "QQQ": {
+     "at_prev_mark": {
+      "price": 610.57,
+      "t_et": "15:32",
+      "from": "1532 captures/quotes.json"
+     },
+     "prev_close": 608.45,
+     "prev_close_from": "2026-11-23 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 651.33,
+      "t_et": "09:32",
+      "from": "0932 captures/quotes.json"
+     },
+     "next_open": 656.0,
+     "pct_mark_to_mark": 6.676,
+     "pct_mark_to_close": -0.347,
+     "pct_close_to_next_first_mark": 7.047,
+     "pct_close_to_next_open": 7.815
+    },
+    "IWM": {
+     "at_prev_mark": null,
+     "prev_close": 256.61,
+     "prev_close_from": "2026-11-23 regular-session quote prev_close",
+     "at_next_first_mark": null,
+     "next_open": 265.55,
+     "pct_mark_to_mark": null,
+     "pct_mark_to_close": null,
+     "pct_close_to_next_first_mark": null,
+     "pct_close_to_next_open": 3.484
+    }
+   }
+  },
+  {
+   "from": {
+    "date": "2026-11-23",
+    "run": "1532",
+    "field": "nav_after",
+    "t_et": "15:32",
+    "value": 100678.85
+   },
+   "to": {
+    "date": "2026-11-24",
+    "run": "0942",
+    "field": "nav",
+    "t_et": "09:42",
+    "value": 100678.85
+   },
+   "mandate_to": "max",
+   "gap": 0.0,
+   "desk_flat": true,
+   "windows": [
+    {
+     "date": "2026-11-23",
+     "from": "15:32",
+     "to": "16:00",
+     "kind": "regular session, not recorded"
+    },
+    {
+     "date": "2026-11-23",
+     "from": "16:00",
+     "to": "20:00",
+     "kind": "post-market"
+    },
+    {
+     "date": "2026-11-23",
+     "from": "20:00",
+     "to": "24:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-24",
+     "from": "00:00",
+     "to": "04:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-24",
+     "from": "04:00",
+     "to": "09:30",
+     "kind": "pre-market"
+    },
+    {
+     "date": "2026-11-24",
+     "from": "09:30",
+     "to": "09:42",
+     "kind": "regular session before the first run"
+    }
+   ],
+   "pre_open_move": null,
+   "pre_open_to": null,
+   "note": "Desk flat over the whole window; index moves are market data only.",
+   "index": {
+    "SPY": {
+     "at_prev_mark": {
+      "price": 724.0901,
+      "t_et": "15:32",
+      "from": "1532 captures/quotes.json"
+     },
+     "prev_close": 722.29,
+     "prev_close_from": "2026-11-24 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 716.3,
+      "t_et": "09:43",
+      "from": "0942 captures/quotes.json"
+     },
+     "next_open": 714.97,
+     "pct_mark_to_mark": -1.076,
+     "pct_mark_to_close": -0.249,
+     "pct_close_to_next_first_mark": -0.829,
+     "pct_close_to_next_open": -1.013
+    },
+    "QQQ": {
+     "at_prev_mark": {
+      "price": 652.47,
+      "t_et": "15:32",
+      "from": "1532 captures/quotes.json"
+     },
+     "prev_close": 651.03,
+     "prev_close_from": "2026-11-24 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 638.57,
+      "t_et": "09:43",
+      "from": "0942 captures/quotes.json"
+     },
+     "next_open": 640.61,
+     "pct_mark_to_mark": -2.13,
+     "pct_mark_to_close": -0.221,
+     "pct_close_to_next_first_mark": -1.914,
+     "pct_close_to_next_open": -1.601
+    },
+    "IWM": {
+     "at_prev_mark": null,
+     "prev_close": 265.74,
+     "prev_close_from": "2026-11-24 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 266.17,
+      "t_et": "09:43",
+      "from": "0942 captures/quotes.json"
+     },
+     "next_open": 264.04,
+     "pct_mark_to_mark": null,
+     "pct_mark_to_close": null,
+     "pct_close_to_next_first_mark": 0.162,
+     "pct_close_to_next_open": -0.64
+    }
+   }
+  },
+  {
+   "from": {
+    "date": "2026-11-24",
+    "run": "1547",
+    "field": "nav_after",
+    "t_et": "15:47",
+    "value": 102047.59
+   },
+   "to": {
+    "date": "2026-11-25",
+    "run": "0855",
+    "field": "nav",
+    "t_et": "08:55",
+    "value": 103934.15
+   },
+   "mandate_to": "max",
+   "gap": 1886.56,
+   "desk_flat": false,
+   "windows": [
+    {
+     "date": "2026-11-24",
+     "from": "15:47",
+     "to": "16:00",
+     "kind": "regular session, not recorded"
+    },
+    {
+     "date": "2026-11-24",
+     "from": "16:00",
+     "to": "20:00",
+     "kind": "post-market"
+    },
+    {
+     "date": "2026-11-24",
+     "from": "20:00",
+     "to": "24:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-25",
+     "from": "00:00",
+     "to": "04:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-25",
+     "from": "04:00",
+     "to": "08:55",
+     "kind": "pre-market"
+    }
+   ],
+   "pre_open_move": -22.4,
+   "pre_open_to": {
+    "run": "0855",
+    "field": "nav_after",
+    "t_et": "08:58",
+    "value": 103911.75
+   },
+   "note": "Held MAX book. The gap spans 24 Nov 15:47-16:00 regular trading that was not recorded, the 24 Nov post-market, the overnight hours and the 25 Nov pre-market to 08:55. Most of it is one fill: MRNA take-profit 3311252 (limit 234) sold the last 68 shares outside the session at prices the export's market data never shows (24 Nov high 230.00, 25 Nov open 222.58); the held book itself lost at the marks.",
+   "attribution": {
+    "positions": [
+     {
+      "sym": "MRNA",
+      "qty": 78,
+      "price_prev": 227.004,
+      "price_next": 221.0,
+      "pnl": -468.31,
+      "pct": -2.645,
+      "qty_next": 10
+     },
+     {
+      "sym": "KR",
+      "qty": 285,
+      "price_prev": 70.275,
+      "price_next": 70.5,
+      "pnl": 64.13,
+      "pct": 0.32,
+      "qty_next": 285
+     },
+     {
+      "sym": "IWM",
+      "qty": 140,
+      "price_prev": 267.18,
+      "price_next": 263.46,
+      "pnl": -520.8,
+      "pct": -1.392,
+      "qty_next": 140
+     }
+    ],
+    "sum": -924.99,
+    "residual": 2811.55,
+    "fills": {
+     "cash_change": 17838.12,
+     "qty_changes": [
+      {
+       "sym": "MRNA",
+       "dqty": -68,
+       "prev_session_high": 230.0,
+       "prev_session_low": 212.08,
+       "next_open": 222.58
+      }
+     ],
+     "effect_vs_next_mark": 2810.12,
+     "how": "cash_change = change in balance + hold between the two marks; effect_vs_next_mark = cash_change - value of the shares that left the book at the next mark's price (the part of the residual that fills explain)",
+     "implied_avg_price": 262.325,
+     "orders_filled_in_gap": [
+      {
+       "order_id": "3311252",
+       "sym": "MRNA",
+       "side": "SELL",
+       "qty": 88,
+       "qty_before": 68,
+       "limit": 234.0,
+       "cum_qty_before": 0,
+       "cum_qty_after": 88,
+       "avg_fill_after": 259.035,
+       "text": "V2 TP 1332-1"
+      }
+     ],
+     "working_at_prev_last_run": {
+      "3311157": "SELL US.KR 88 @ 72.50",
+      "3311252": "SELL US.MRNA 68 @ 234.00",
+      "3311324": "SELL US.IWM 140 @ 269.58"
+     }
+    },
+    "rounding": 1.43
+   },
+   "index": {
+    "SPY": {
+     "at_prev_mark": {
+      "price": 717.48,
+      "t_et": "15:47",
+      "from": "1547 captures/quotes.json"
+     },
+     "prev_close": 718.78,
+     "prev_close_from": "2026-11-25 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 704.23,
+      "t_et": "08:55",
+      "from": "0855 captures/quotes.json"
+     },
+     "next_open": 703.02,
+     "pct_mark_to_mark": -1.847,
+     "pct_mark_to_close": 0.181,
+     "pct_close_to_next_first_mark": -2.024,
+     "pct_close_to_next_open": -2.193
+    },
+    "QQQ": {
+     "at_prev_mark": {
+      "price": 636.79,
+      "t_et": "15:47",
+      "from": "1547 captures/quotes.json"
+     },
+     "prev_close": 638.1,
+     "prev_close_from": "2026-11-25 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 617.98,
+      "t_et": "08:55",
+      "from": "0855 captures/quotes.json"
+     },
+     "next_open": 617.08,
+     "pct_mark_to_mark": -2.954,
+     "pct_mark_to_close": 0.206,
+     "pct_close_to_next_first_mark": -3.153,
+     "pct_close_to_next_open": -3.294
+    },
+    "IWM": {
+     "at_prev_mark": {
+      "price": 267.22,
+      "t_et": "15:47",
+      "from": "1547 captures/quotes.json"
+     },
+     "prev_close": 267.14,
+     "prev_close_from": "2026-11-25 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 263.5232,
+      "t_et": "08:55",
+      "from": "0855 captures/quotes.json"
+     },
+     "next_open": 263.26,
+     "pct_mark_to_mark": -1.383,
+     "pct_mark_to_close": -0.03,
+     "pct_close_to_next_first_mark": -1.354,
+     "pct_close_to_next_open": -1.452
+    }
+   },
+   "estimate_last_mark_to_close": {
+    "value": -20.45,
+    "missing": [],
+    "how": "book at the last mark x (official close - price at the last mark); assumes no fill before the close"
+   }
+  },
+  {
+   "from": {
+    "date": "2026-11-25",
+    "run": "1417",
+    "field": "nav",
+    "t_et": "14:17",
+    "value": 104740.81
+   },
+   "to": {
+    "date": "2026-11-27",
+    "run": "0704",
+    "field": "nav",
+    "t_et": "07:04",
+    "value": 106457.78
+   },
+   "mandate_to": "max",
+   "gap": 1716.97,
+   "desk_flat": false,
+   "windows": [
+    {
+     "date": "2026-11-25",
+     "from": "14:17",
+     "to": "16:00",
+     "kind": "regular session, not recorded"
+    },
+    {
+     "date": "2026-11-25",
+     "from": "16:00",
+     "to": "20:00",
+     "kind": "post-market"
+    },
+    {
+     "date": "2026-11-25",
+     "from": "20:00",
+     "to": "24:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-26",
+     "from": "00:00",
+     "to": "24:00",
+     "kind": "Thanksgiving, market shut"
+    },
+    {
+     "date": "2026-11-27",
+     "from": "00:00",
+     "to": "04:00",
+     "kind": "overnight"
+    },
+    {
+     "date": "2026-11-27",
+     "from": "04:00",
+     "to": "07:04",
+     "kind": "pre-market"
+    }
+   ],
+   "pre_open_move": 59.28,
+   "pre_open_to": {
+    "run": "0855",
+    "field": "nav_after",
+    "t_et": "08:57",
+    "value": 106517.06
+   },
+   "note": "Held MAX book. The gap spans 25 Nov 14:02-16:00 regular trading that was not recorded (14:02-14:17 is covered only by the 14:17 capture of a run that stopped before acting; from that capture the unrecorded stretch is 14:17-16:00), the 25 Nov post-market, the 26 Nov Thanksgiving holiday and the 27 Nov pre-market up to 07:04. From the published 14:02 value (104,721.72) the gap is +1,736.06.",
+   "attribution": {
+    "positions": [
+     {
+      "sym": "QQQ",
+      "qty": 63,
+      "price_prev": 633.64,
+      "price_next": 646.751,
+      "pnl": 825.99,
+      "pct": 2.069,
+      "qty_next": 33
+     },
+     {
+      "sym": "IWM",
+      "qty": 148,
+      "price_prev": 269.51,
+      "price_next": 272.44,
+      "pnl": 433.64,
+      "pct": 1.087,
+      "qty_next": 148
+     },
+     {
+      "sym": "SPY",
+      "qty": 55,
+      "price_prev": 717.36,
+      "price_next": 727.61,
+      "pnl": 563.75,
+      "pct": 1.429,
+      "qty_next": 41
+     }
+    ],
+    "sum": 1823.38,
+    "residual": -106.41,
+    "fills": {
+     "cash_change": 29486.03,
+     "qty_changes": [
+      {
+       "sym": "QQQ",
+       "dqty": -30,
+       "prev_session_high": 634.89,
+       "prev_session_low": 607.74,
+       "next_open": 645.48
+      },
+      {
+       "sym": "SPY",
+       "dqty": -14,
+       "prev_session_high": null,
+       "prev_session_low": null,
+       "next_open": 725.84
+      }
+     ],
+     "effect_vs_next_mark": -103.04,
+     "how": "cash_change = change in balance + hold between the two marks; effect_vs_next_mark = cash_change - value of the shares that left the book at the next mark's price (the part of the residual that fills explain)",
+     "orders_filled_in_gap": [],
+     "working_at_prev_last_run": {
+      "3313050": "SELL US.QQQ 30 @ 637.50",
+      "3313051": "SELL US.IWM 104 @ 271.50",
+      "3313052": "SELL US.SPY 14 @ 721.50"
+     },
+     "note": "the next run's order list is empty (new trade date), so fill prices in the gap are not in the export"
+    },
+    "rounding": -3.37
+   },
+   "index": {
+    "SPY": {
+     "at_prev_mark": {
+      "price": 717.16,
+      "t_et": "14:17",
+      "from": "1417 captures/quotes.json"
+     },
+     "prev_close": 716.7,
+     "prev_close_from": "2026-11-27 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 727.73,
+      "t_et": "07:04",
+      "from": "0704 captures/quotes.json"
+     },
+     "next_open": 725.84,
+     "pct_mark_to_mark": 1.474,
+     "pct_mark_to_close": -0.064,
+     "pct_close_to_next_first_mark": 1.539,
+     "pct_close_to_next_open": 1.275
+    },
+    "QQQ": {
+     "at_prev_mark": {
+      "price": 633.455,
+      "t_et": "14:17",
+      "from": "1417 captures/quotes.json"
+     },
+     "prev_close": 633.93,
+     "prev_close_from": "2026-11-27 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 646.8405,
+      "t_et": "07:04",
+      "from": "0704 captures/quotes.json"
+     },
+     "next_open": 645.48,
+     "pct_mark_to_mark": 2.113,
+     "pct_mark_to_close": 0.075,
+     "pct_close_to_next_first_mark": 2.037,
+     "pct_close_to_next_open": 1.822
+    },
+    "IWM": {
+     "at_prev_mark": {
+      "price": 269.48,
+      "t_et": "14:17",
+      "from": "1417 captures/quotes.json"
+     },
+     "prev_close": 268.87,
+     "prev_close_from": "2026-11-27 regular-session quote prev_close",
+     "at_next_first_mark": {
+      "price": 272.5037,
+      "t_et": "07:04",
+      "from": "0704 captures/quotes.json"
+     },
+     "next_open": 271.87,
+     "pct_mark_to_mark": 1.122,
+     "pct_mark_to_close": -0.226,
+     "pct_close_to_next_first_mark": 1.351,
+     "pct_close_to_next_open": 1.116
+    }
+   },
+   "estimate_last_mark_to_close": {
+    "value": -112.75,
+    "missing": [],
+    "how": "book at the last mark x (official close - price at the last mark); assumes no fill before the close"
+   }
+  }
+ ],
+ "totals": {
+  "start_value": 100000,
+  "end_value": 106248.43,
+  "change": 6248.43,
+  "return_pct": 6.248,
+  "overall": {
+   "gaps": 3603.53,
+   "pre_open_moves": 36.88,
+   "market_shut": 3640.41,
+   "in_session": 2608.02,
+   "total": 6248.43,
+   "sessions": [
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27"
+   ]
+  },
+  "by_mandate": {
+   "pilot": {
+    "gaps": 0.0,
+    "pre_open_moves": 0.0,
+    "market_shut": 0.0,
+    "in_session": -59.41,
+    "total": -59.41,
+    "sessions": [
+     "2026-11-18"
+    ]
+   },
+   "min": {
+    "gaps": 0.0,
+    "pre_open_moves": 0.0,
+    "market_shut": 0.0,
+    "in_session": 738.26,
+    "total": 738.26,
+    "sessions": [
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-23"
+    ]
+   },
+   "max": {
+    "gaps": 3603.53,
+    "pre_open_moves": 36.88,
+    "market_shut": 3640.41,
+    "in_session": 1929.17,
+    "total": 5569.58,
+    "sessions": [
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-27"
+    ]
+   }
+  },
+  "check": {
+   "start_plus_parts_minus_end": 0.0,
+   "ok": true
+  },
+  "market_shut_parts": {
+   "held_book_price_moves": 898.39,
+   "fills_inside_gaps_vs_next_mark": 2707.08,
+   "capture_rounding": -1.94,
+   "pre_open_moves": 36.88,
+   "sum": 3640.41,
+   "how": "gaps = book held at the previous last mark x price change to the next first mark + the cash effect of orders that filled inside the gap (vs holding those shares to the next mark) + rounding (broker cur_price x qty against mv, and the marks to the cent)"
+  },
+  "first_session_start": "18 Nov's start is the 100,000 starting value; the first mark (09:32 capture) equals it, so 18 Nov has a zero gap and no pre-open move.",
+  "gap_owner": "a gap is booked to the session it opens (19 Nov's gap is the 18->19 window, 24 Nov's is 23->24).",
+  "estimate_bridged": {
+   "regular_session_inside_gaps": -133.2,
+   "pre_open_mark_to_09_30_open": -75.0,
+   "market_shut_bridged": 3698.61,
+   "in_session_bridged": 2549.82,
+   "note": "Estimates, not marks: they move the unrecorded regular-session tail of 24 and 25 Nov (last mark -> close) and the 08:58-09:30 pre-market stretch of 25 and 27 Nov (last pre-open mark -> official open) to the side they belong to, using official closes/opens x the book at the mark."
+  },
+  "peak": {
+   "date": "2026-11-27",
+   "run": "0855",
+   "field": "nav",
+   "t_et": "08:55",
+   "value": 106548.07
+  },
+  "trough": {
+   "date": "2026-11-20",
+   "run": "1002",
+   "field": "nav",
+   "t_et": "10:02",
+   "value": 98388.82
+  },
+  "lowest": {
+   "published": 98400.24,
+   "published_equals": [
+    "2026-11-19 1152 nav_after"
+   ],
+   "all_marks": {
+    "date": "2026-11-20",
+    "run": "1002",
+    "field": "nav",
+    "t_et": "10:02",
+    "value": 98388.82
+   },
+   "nav_after_only": {
+    "date": "2026-11-19",
+    "run": "1152",
+    "field": "nav_after",
+    "t_et": "11:54",
+    "value": 98400.24
+   },
+   "nav_only": {
+    "date": "2026-11-20",
+    "run": "1002",
+    "field": "nav",
+    "t_et": "10:02",
+    "value": 98388.82
+   },
+   "mismatch": "the published lowest 98400.24 is the lowest nav_after (guard verify) value; counting the pre-order captures too, the lowest mark is 98388.82 (2026-11-20 1002 nav), 11.42 lower"
+  }
+ },
+ "problems": [
+  "lowest: the published lowest 98400.24 is the lowest nav_after (guard verify) value; counting the pre-order captures too, the lowest mark is 98388.82 (2026-11-20 1002 nav), 11.42 lower"
+ ]
+}

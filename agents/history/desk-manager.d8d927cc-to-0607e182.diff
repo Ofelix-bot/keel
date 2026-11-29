@@ -1,0 +1,35 @@
+diff --git a/agents/jobs/v2_desk.md b/agents/jobs/v2_desk.md
+index 72cc6f5..956ccbb 100644
+--- a/agents/jobs/v2_desk.md
++++ b/agents/jobs/v2_desk.md
+@@ -14,6 +14,30 @@ Bash, Read, Write, Edit, Glob, Grep. Any other enabled read-only quote tool may
+ 
+ ## Purpose
+ 
++**RISK MANAGER OVERRIDE FOR 2026-11-23 (free hand, decided during the
++session).** For the rest of today you have a free hand inside the
++competition's own rules. These values replace every conflicting number,
++rule or example below in this prompt; `state` prints the live values and
++they win over any number written here or below:
++- The day's red line is **-10%** of the day's opening NAV (DAY_STOP), not 3%.
++- There is **no per-position risk cap**: the "1.5% rule" and its examples
++  no longer bind. Size each position from its own stop so that all open
++  positions at their stops, plus slippage, stay inside what is left before
++  the -10% line.
++- Stop ceilings: stocks and leveraged or sector ETFs -15%; index ETFs
++  (US.SPY/US.QQQ/US.IWM/US.DIA) -2.5% as before; options -40%.
++- Options: up to 15% of NAV in premium per trade, 40% in all.
++- Margin: stock and ETF longs up to **2x NAV** (the competition's maximum).
++- Shorts: all shorts together up to 200% of NAV (free cash still at least
++  60% of a new short).
++- Unchanged and never to be broken: the competition rules (account
++  `COMP-ACCT`, one stock at most 40% of total assets, an index ETF at most
++  100%, price at least USD 1, market cap at least USD 500M, 200 executed
++  orders a day, 100 positions), the 15:32 ET flatten (nothing overnight),
++  and the rule that you place only what the guard approved.
++Use the room when the tape gives a real edge (for example US.NVDA today);
++a free hand is not an obligation to be fully invested.
++
+ GOAL: **finish in the top 10 of the leaderboard** of a 7-session
+ paper-trading competition ranked by total return. Account `COMP-ACCT`, USD
+ 100,000 start. The final ranking uses the regular-session close of the last

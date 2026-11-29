@@ -1,0 +1,100 @@
+{
+ "session_date": "2026-11-24",
+ "account": "COMP-ACCT",
+ "close_et": "16:00",
+ "nav_start": 100678.85,
+ "nav_close": 102047.59,
+ "day_stop": false,
+ "halt": false,
+ "nav_series": [
+  {"et": "12:39", "nav": 101780.67, "held": [], "status": "OK"}
+ ],
+ "fires": [
+  {"et": "0942", "job": "V2-OPEN", "cancels": 0, "submits": 1, "verify": "OK", "notes": ""},
+  {"et": "1002", "job": "V2-OPEN", "cancels": 0, "submits": 3, "verify": "OK", "notes": ""},
+  {"et": "1032", "job": "V2-OPEN", "cancels": 0, "submits": 0, "verify": "OK", "notes": ""},
+  {"et": "1102", "job": "V2-OPEN", "cancels": 0, "submits": 1, "verify": "OK", "notes": ""},
+  {"et": "1132", "job": "V2-OPEN", "cancels": 0, "submits": 1, "verify": "OK", "notes": ""},
+  {"et": "1202", "job": "V2-OPEN", "cancels": 0, "submits": 3, "verify": "OK", "notes": ""},
+  {"et": "1232", "job": "V2-OPEN", "cancels": 0, "submits": 4, "verify": "OK", "notes": ""},
+  {"et": "1302", "job": "V2-OPEN", "cancels": 0, "submits": 2, "verify": "PARTIAL", "notes": ""},
+  {"et": "1332", "job": "V2-OPEN", "cancels": 1, "submits": 2, "verify": "PARTIAL", "notes": ""},
+  {"et": "1402", "job": "V2-OPEN", "cancels": 0, "submits": 1, "verify": "OK", "notes": ""},
+  {"et": "1432", "job": "V2-OPEN", "cancels": 0, "submits": 1, "verify": "OK", "notes": "US.IWM: AUTO take-profit = cost 267.12 x (1 + 0.5 x mean daily range 1.84%) = 269.58"},
+  {"et": "1502", "job": "V2-OPEN", "cancels": 0, "submits": 1, "verify": "OK", "notes": ""},
+  {"et": "1532", "job": "V2-OPEN", "cancels": 0, "submits": 1, "verify": "PARTIAL", "notes": ""},
+  {"et": "1547", "job": "V2-MANAGE_ONLY", "cancels": 0, "submits": 0, "verify": "OK", "notes": ""}
+ ],
+ "orders": [
+  {"et": "0942", "role": "EXIT", "symbol": "US.SMH", "qty": 46, "limit": 433.55, "reason": "SHORT — ADI/DELL earnings drag semis -5.8% while broad tape holds; short the laggard, stop above today's high"},
+  {"et": "1002", "role": "ENTRY", "symbol": "US.SMH", "qty": 46, "limit": 423.00, "reason": "TP-COVER — Resting cover on half the short at the T1/T2 zone (brief T2 420); rest trails with the 445.75 stop."},
+  {"et": "1002", "role": "ENTRY", "symbol": "US.IWM", "qty": 140, "limit": 267.15, "reason": "BUY — Small-cap rotation is the other side of the semi derating: IWM at its session high, +1.1% from open while tech-heavy QQQ is -1.5% on the day."},
+  {"et": "1002", "role": "EXIT", "symbol": "US.SMH", "qty": 46, "limit": 431.73, "reason": "SHORT — Add to the semi-laggard short: ADI -10.2%/DELL -7.5% drag is group-wide (NVDA -6%, AMD -8%, SOXL -20%), SMH below yesterday's low with a lower-high sequence sin"},
+  {"et": "1102", "role": "EXIT", "symbol": "US.SMH", "qty": 45, "limit": 421.50, "reason": "SHORT — Add to the working semi-laggard short: 3 lower highs/lows on 30-min bars closing at the low, ADI/DELL catalyst, QQQ -2.7%; stop 0.6% over avg cost, above the 42"},
+  {"et": "1132", "role": "ENTRY", "symbol": "US.SMH", "qty": 45, "limit": 420.74, "reason": "COVER — Bank half of the semi-laggard short at the brief's T2 420 as the 30-min declines decelerate; keep 46sh running with the guard stop"},
+  {"et": "1202", "role": "ENTRY", "symbol": "US.SMH", "qty": 46, "limit": 422.80, "reason": "COVER — Bank the semi-laggard short: five decelerating bars and a 418.4 double bottom end the intraday leg"},
+  {"et": "1202", "role": "ENTRY", "symbol": "US.MRNA", "qty": 176, "limit": 226.80, "reason": "BUY — Momentum leader: new session high 227.96 on 1.7x volume, higher lows since 10:00, healthcare sector not yet traded today"},
+  {"et": "1202", "role": "ENTRY", "symbol": "US.KR", "qty": 170, "limit": 70.35, "reason": "BUY — Cleanest trend day on the board (open 67.43 -> day high 70.2, no fade) with the consumer complex broadly bid on earnings"},
+  {"et": "1232", "role": "EXIT", "symbol": "US.KR", "qty": 88, "limit": 72.50, "reason": "TP — Take half of KR at 72.50 (just under the 75.24 52w high approach), let the rest run"},
+  {"et": "1232", "role": "EXIT", "symbol": "US.MRNA", "qty": 88, "limit": 233.00, "reason": "TP — Bank half of MRNA at 233 if the biotech momentum leg extends; the rest trails"},
+  {"et": "1232", "role": "ENTRY", "symbol": "US.SPY", "qty": 52, "limit": 719.60, "reason": "BUY — Broad afternoon reversal: 30-min breakout bar off the 712.14 low, SPY above its open while IWM prints a session high - index beta under the 40% cap"},
+  {"et": "1232", "role": "ENTRY", "symbol": "US.KR", "qty": 115, "limit": 70.30, "reason": "BUY — Add to the working staples trend leg: higher highs every 30-min bar, at the day high 70.32, consumer complex bid"},
+  {"et": "1302", "role": "ENTRY", "symbol": "US.IWM", "qty": 44, "limit": 267.96, "reason": "BUY — Add to the strongest working leg (sized down after backend -5): IWM new session high 268.25, higher lows; stop under 265.75. [order_id None, ret_code -5]"},
+  {"et": "1302", "role": "ENTRY", "symbol": "US.SPY", "qty": 10, "limit": 719.53, "reason": "BUY — Add broad index beta (sized down after backend -5): SPY above open and day low 712.14; stop under 712.14. [order_id None, ret_code -5]"},
+  {"et": "1332", "role": "EXIT", "symbol": "US.MRNA", "qty": 88, "limit": 234.00, "reason": "TP — Bank half of MRNA at 234 on the momentum extension; the other half trails under 225.5"},
+  {"et": "1332", "role": "ENTRY", "symbol": "US.IWM", "qty": 60, "limit": 267.95, "reason": "BUY — Add to the strongest leg: new session high 268.25, higher lows all day, small-cap/value rotation while SPY stalls [order_id None, ret_code -5]"},
+  {"et": "1402", "role": "EXIT", "symbol": "US.SPY", "qty": 52, "limit": 715.55, "reason": "SELL — Stalled reversal leg, own 717.60 trigger hit, -0.24% at cost; free the cash for the overnight book"},
+  {"et": "1432", "role": "EXIT", "symbol": "US.IWM", "qty": 140, "limit": 269.58, "reason": "TP — Take half of the small-cap leader on a normal-range extension into the close/overnight; IWM is the only index making new session highs."},
+  {"et": "1502", "role": "EXIT", "symbol": "US.MRNA", "qty": 78, "limit": 225.44, "reason": "SELL — Trim the parabolic biotech to half for the overnight: 8.5% amplitude and a gap stops nothing; keep 78sh of the day's catalyst leader"},
+  {"et": "1532", "role": "ENTRY", "symbol": "US.IWM", "qty": 38, "limit": 267.05, "reason": "BUY — Add to the day's only index above its open and near session highs while SPY/QQQ fade - sized one step down after two ret_code -5 on 76sh (audit A2) [order_id None, ret_code -5]"}
+ ],
+ "fills": [
+  {"symbol": "US.IWM", "bought": 140, "avg_buy": 267.12, "sold": 0, "open_qty": 140},
+  {"symbol": "US.KR", "bought": 285, "avg_buy": 70.25, "sold": 0, "open_qty": 285},
+  {"symbol": "US.MRNA", "bought": 176, "avg_buy": 226.70, "sold": 78, "avg_sell": 225.87, "realised": -65.05, "open_qty": 98},
+  {"symbol": "US.SMH", "bought": 137, "avg_buy": 421.64, "sold": 137, "avg_sell": 429.66, "realised": 1099.15, "open_qty": 0},
+  {"symbol": "US.SPY", "bought": 52, "avg_buy": 719.44, "sold": 52, "avg_sell": 717.32, "realised": -110.14, "open_qty": 0}
+ ],
+ "alerts": [
+  "05:05 Beijing - DAILY headline: flat at NOT FLAT (Flat at: not recorded); open quantity in the Fills table: US.IWM 140, US.KR 285, US.MRNA 98",
+  "02:02 Beijing - verify PARTIAL at 1302 (BUY US.IWM 44 @ 267.96 and BUY US.SPY 10 @ 719.53: order_id None, ret_code -5)",
+  "02:32 Beijing - verify PARTIAL at 1332 (BUY US.IWM 60 @ 267.95: order_id None, ret_code -5)",
+  "04:32 Beijing - verify PARTIAL at 1532 (BUY US.IWM 38 @ 267.05: order_id None, ret_code -5)",
+  "The WATCH job posted one line all night (01:39 Beijing); the other 14 expected slots have no message at all"
+ ],
+ "watch": {"ok": 1, "alert": 0, "missing": ["22:09", "22:39", "23:09", "23:39", "00:09", "00:39", "01:09", "02:09", "02:39", "03:09", "03:39", "04:09", "04:39", "05:09"]},
+ "narrative": {
+  "en": {
+   "summary": "The account closed the 2026-11-24 session at NAV 102,047.59, a day P&L of +1,368.74 (+1.36%; the DAILY report prints +1,368.75) from the 100,678.85 start; against the 100,000 start capital it stands at +2,047.59 (+2.05%). It did NOT end flat: the DAILY report says \"NOT FLAT\" and lists IWM 140, KR 285 and MRNA 98 shares still open, so part of the day's result is unrealised. The day is explained by the SMH short: it realised +1,099.15, while everything closed came to 923.96 before fees.",
+   "highlights": [
+    "SMH short was the day's winner: 137 shares sold short at 09:42, 10:02 and 11:02 ET (avg 429.66) on the ADI/DELL earnings drag, bought back at an average of 421.64 through the 46-share TP-COVER resting at 423.00 and the desk's own COVER orders at 11:32 and 12:02 ET, +1,099.15. No M-STOP order was sent.",
+    "Four longs were opened. SPY 52 shares (12:32 ET, avg 719.44) were sold at 14:02 ET (avg 717.32) as a stalled reversal leg, -110.14. MRNA 176 shares (12:02 ET, avg 226.70) were trimmed by 78 at 15:02 ET (avg 225.87), -65.05. IWM 140 (10:02 ET, avg 267.12) and KR 285 (12:02 and 12:32 ET, avg 70.25) had no sale recorded and were carried into the close.",
+    "The engine ran no FLATTEN fire: 14 run directories in total (13 V2-OPEN, 1 V2-MANAGE_ONLY, against 38 on 2026-11-23), fires came 30 minutes apart from 10:02 ET, the 15:32 ET fire was V2-OPEN and sent another BUY, and 15:47 ET was MANAGE_ONLY. Three orders mention the overnight (\"overnight book\", \"close/overnight\", \"for the overnight\"), so holding through the close looks like the desk's choice, but the configuration behind it is not visible in Slack.",
+    "Three fires ended verify=PARTIAL (13:02, 13:32 and 15:32 ET) because four BUY orders were refused by the broker with ret_code -5 (IWM 44, SPY 10, IWM 60, IWM 38), all sent at 13:02 ET or later; the desk's texts say the later ones were sized down after the earlier refusals, and the smaller 15:32 ET IWM order was refused too. No DAY_STOP, HALT, MISMATCH or WATCH ALERT.",
+    "The order texts and the fills disagree in two places: the 15:02 ET MRNA SELL says \"keep 78sh\", yet 98 shares stay open after 78 were sold; the 14:32 ET IWM TP says \"take half\" but its quantity, 140, is the whole position. The DAILY report arrived, but only one WATCH line was posted (12:39 ET, NAV 101,780.67, P&L +1,101.82), so the night's NAV high and low are unknown."
+   ],
+   "recommendations": [
+    "Overnight exposure: the account ended the session with IWM 140, KR 285 and MRNA 98 open; the desk description this brief works from has a FLATTEN at 15:32 ET, but the 15:32 ET fire was a V2-OPEN fire that tried to buy again. Before the 2026-11-25 session, the operator should check which configuration is live and whether overnight holding is intended; next session, compare the open value of these names with their cost to see what the gap did. One night is not evidence for or against holding.",
+    "Text versus quantity: MRNA kept 98 shares where the text said 78, and the IWM take-profit covered 140 of 140 where the text said half. Both are single cases, so next session count how often the quantity sent or left differs from the quantity the desk's reason states before changing anything.",
+    "Broker rejects: ret_code -5 refused 4 of 21 orders tonight (IWM 44, SPY 10, IWM 60, IWM 38), all BUY, and the 2026-11-23 brief recorded three, also all BUY. The text of the 13:02 ET and 15:32 ET orders says they were already sized down after a -5 and they were refused again, while larger IWM (140) and SPY (52) buys went through earlier, so stepping down the size did not clear it in this small sample. Next session, record the time, symbol, side and size of each refusal to see what else they share.",
+    "Monitoring: 1 of 15 expected WATCH lines was posted (12:39 ET), so 14 slots passed with no check at all, including the period when the four refused BUYs and the 15:32 ET fire happened. The fire interval also grew from 10 to about 30 minutes. Check whether the watch job was rescheduled with the fires or stopped running, before relying on the next night's coverage."
+   ]
+  },
+  "zh": {
+   "summary": "2026-11-24 交易日收盘净值 102,047.59，较当日起点 100,678.85 盈利 +1,368.74（+1.36%；DAILY 报告写作 +1,368.75）；相对 100,000 起始资金累计 +2,047.59（+2.05%）。账户收盘未空仓：DAILY 报告写明“NOT FLAT”，仍持有 IWM 140 股、KR 285 股、MRNA 98 股，因此当天的盈利有一部分尚未实现。当天的结果主要来自 SMH 空单，未扣费用的已实现盈亏合计 923.96，其中 SMH 一只为 +1,099.15。",
+   "highlights": [
+    "SMH 空单是当天的赢家：受 ADI/DELL 财报拖累半导体影响，美东 09:42、10:02 和 11:02 合计做空 137 股（均价 429.66），通过挂在 423.00 的 46 股 TP-COVER 以及交易台在美东 11:32 和 12:02 发出的 COVER 买回，均价 421.64，实现 +1,099.15，全程没有发出 M-STOP 订单。",
+    "当天开了四个多头。SPY 52 股（美东 12:32，均价 719.44）因反弹停滞于 14:02 卖出（均价 717.32），亏损 -110.14。MRNA 176 股（美东 12:02，均价 226.70）于 15:02 减仓 78 股（均价 225.87），亏损 -65.05。IWM 140 股（美东 10:02，均价 267.12）和 KR 285 股（美东 12:02 与 12:32，均价 70.25）没有卖出记录，持有到收盘。",
+    "引擎当天没有执行 FLATTEN：共 14 个运行目录（V2-OPEN 13 个，V2-MANAGE_ONLY 1 个，而 11-23 是 38 个），自美东 10:02 起大约每 30 分钟触发一次；美东 15:32 的触发是 V2-OPEN 并又发出一笔买单，15:47 是 MANAGE_ONLY。三笔订单的说明提到过夜（“overnight book”“close/overnight”“for the overnight”），看起来像是交易台有意持仓过夜，但对应的配置在 Slack 中看不到。",
+    "三次触发的 verify 结果为 PARTIAL（美东 13:02、13:32、15:32），原因是四笔买单被券商以 ret_code -5 拒绝（IWM 44、SPY 10、IWM 60、IWM 38），都发生在美东 13:02 及以后；订单说明称后面几笔因前面的拒单已缩小数量，但 15:32 更小的 IWM 买单仍被拒绝。没有 DAY_STOP、HALT、MISMATCH 或 WATCH ALERT。",
+    "订单说明与成交有两处不一致：美东 15:02 的 MRNA 卖单写“keep 78sh”，但卖出 78 股后仍有 98 股；美东 14:32 的 IWM 止盈写“take half”，数量却是 140，等于全部持仓。DAILY 报告正常收到，但 WATCH 只有一条（美东 12:39，净值 101,780.67，当日 +1,101.82），因此当晚净值的最高点和最低点无法得知。"
+   ],
+   "recommendations": [
+    "过夜敞口：收盘时账户持有 IWM 140、KR 285、MRNA 98，本简报所依据的交易台说明是美东 15:32 执行 FLATTEN，但当晚 15:32 的触发是 V2-OPEN，还尝试再次买入。2026-11-25 开盘前，请由操作者确认当前生效的配置以及过夜持仓是否为有意为之；下个交易日对比这几只标的的开盘价值与成本，看跳空的影响。一个晚上不足以说明持仓过夜的好坏。",
+    "说明与数量：MRNA 卖出后剩 98 股，说明写的是 78 股；IWM 止盈数量是全部 140 股，说明写的是一半。目前都只是单个案例，下个交易日统计实际发出或剩余的数量与说明不一致的次数，再考虑是否调整。",
+    "券商拒单：今晚 21 笔订单中有 4 笔被 ret_code -5 拒绝（IWM 44、SPY 10、IWM 60、IWM 38），全部是买单，而 11-23 的简报记录过三笔，也全部是买单。美东 13:02 和 15:32 的订单说明写明已因 -5 缩小数量，仍再次被拒，而更早、数量更大的 IWM（140）和 SPY（52）买单都成交了，说明在这个小样本里缩小数量没有解决问题。下个交易日记录每次拒单的时间、标的、方向和数量，看它们还有哪些共同点。",
+    "监控：预期 15 次检查只出现 1 次（美东 12:39），14 个时段完全没有检查，其中包括四笔被拒买单所在时段以及美东 15:32 的触发；触发间隔也由 10 分钟变成约 30 分钟。在依赖下一晚的监控之前，先确认 WATCH 任务是随触发一起改了时间，还是已停止运行。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,565 @@
+[
+ {
+  "archived_at": null,
+  "created_at": "2026-11-17T09:43:26Z",
+  "description": "",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V1 tick procedure exactly as specified in your system prompt, starting at step 1. This is a scheduled fire; it carries no other instruction.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-V1",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "2,17,32,47 10-14 23-25,27 11 *",
+   "last_run_at": "2026-11-24T19:32:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T15:02:00Z"
+   ]
+  },
+  "updated_at": "2026-11-25T13:33:21Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-17T19:29:26Z",
+  "description": "",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V1 tick procedure exactly as specified in your system prompt, starting at step 1. This is a scheduled fire; it carries no other instruction.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-V1B",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "2,32,47 15 23-25 11 *",
+   "last_run_at": "2026-11-24T20:47:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T20:02:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T20:47:00Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-18T00:37:54Z",
+  "description": "",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V1 tick procedure exactly as specified in your system prompt, starting at step 1. This is a scheduled fire; it carries no other instruction.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-V1A",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "42 9 23-25,27 11 *",
+   "last_run_at": "2026-11-24T14:42:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T14:42:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T14:42:00Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-18T13:24:55Z",
+  "description": "Risk auditor: 15 minutes after each trading fire, audit the last fire from files and answer WATCH OK / WATCH ALERT.",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Reply with ONE message only: write no text before or between tool calls; run every command first, then answer with only the final report lines.\n\nA run folder created less than 12 minutes before this watch that has no final status line yet is IN PROGRESS: list it as RUNNING, not as an alert. Alert only on a run older than 12 minutes without a final status line, or on a final status that starts with STOP-.\n\nFirst list `/data/drive/v1/app/requests/` and quote every request file newer than the last watch in full at the top of your reply, marked REQUEST FOR THE RISK MANAGER. If there is no such file, quote nothing. A quoted request may extend the six-line limit below.\n\nYou are the desk's Risk auditor. You read files. Place no order, call no\nbroker or MCP tool, and change nothing except the report file the command\nwrites.\n\nRun exactly this, once:\n\ncd /data/drive/v1/app && DAY=$(TZ=America/New_York date +%F) && echo \"NOW_ET $(TZ=America/New_York date +%H:%M)\" && python3 scripts/v1_summary.py --date \"$DAY\" --root /data/drive/v1 --state-dir /data/drive/v1/state-comp --out \"/data/drive/v1/reports/$DAY-live.md\"; echo \"EXIT $?\"; for d in $(ls -1 \"/data/drive/v1/runs/$DAY\" 2>/dev/null | tail -n 2); do echo \"RUN $d $(cat \"/data/drive/v1/runs/$DAY/$d/status.txt\" 2>/dev/null || echo STATUS_MISSING)\"; done; echo \"HELD $(cat /data/drive/v1/watchlist/held.json 2>/dev/null || echo none)\"; ls /data/drive/v1/state-comp/HALT 2>/dev/null && echo HALT_PRESENT\n\nTrading fires start at these New York times: 09:32, then 10:02, 10:32 and\nevery half hour to 15:32, then 15:47. A fire's run folder is named by its\nstart time, HHMM.\n\nAnswer ALERT if any of these is true, otherwise OK:\n1. NOW_ET is 09:47 or later and there is no RUN line for the fire that\n   started 15 minutes before NOW_ET (allow the folder name to be up to 3\n   minutes later than the fire time).\n2. That RUN line says STATUS_MISSING, or contains verify=MISMATCH,\n   verify=STOP or job=STOP-.\n3. HALT_PRESENT is printed.\n4. EXIT is not 0.\n5. The report's Result section says DAY_STOP: yes.\nAt 09:17 no fire is due: answer OK unless 3 or 4 is true.\n\nReply with at most six lines and nothing else. Line 1 is one of:\nWATCH OK <NOW_ET> ET | fire <HHMM> <job> submits=<n> verify=<v> | NAV <last NAV> P&L <day P&L> | held <symbols or none>\nWATCH ALERT <NOW_ET> ET | <each true condition in words> | held <symbols or none> | Risk Manager: open the account now; a position left open by a failed fire is closed by hand.\nLines 2 to 6: the RUN lines as printed, then any Notes of the last fire.\nCopy numbers from the output. Do not compute, estimate or advise.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 4,
+  "metadata": {},
+  "name": "DESK-V1W",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [
+   {
+    "channel_id": "channel-<masked>",
+    "target": {
+     "external_id": "<slack-user>",
+     "type": "user"
+    },
+    "type": "im_channel"
+   }
+  ],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "39 12 23-25,27 11 *",
+   "last_run_at": "2026-11-24T17:39:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T17:39:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T17:39:00Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-18T13:25:06Z",
+  "description": "Daily reporter: one DAILY line plus the summary command output after the close.",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Reply with ONE message only: write no text before or between tool calls; run every command first, then answer with only the final report lines.\n\nRun exactly: cd /data/drive/v1/app && python3 scripts/v1_summary.py --date \"$(TZ=America/New_York date +%F)\" --root /data/drive/v1 --state-dir /data/drive/v1/state-comp\nThen reply with one line \"DAILY <date> | NAV <start> -> <last> | P&L <amount> (<pct>) | flat at <time or NOT FLAT>\" followed by the command's output, and nothing else. Place no order and call no other tool.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 2,
+  "metadata": {},
+  "name": "DESK-V1S",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [
+   {
+    "channel_id": "channel-<masked>",
+    "target": {
+     "external_id": "<slack-user>",
+     "type": "user"
+    },
+    "type": "im_channel"
+   }
+  ],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "5 16 23-25,27 11 *",
+   "last_run_at": "2026-11-24T21:05:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T21:05:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T21:05:00Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-19T08:13:24Z",
+  "description": "Pre-open research brief for the Desk v2",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V2 research brief: PREOPEN",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-R1",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "40 8 23-25,27 11 *",
+   "last_run_at": "2026-11-24T13:40:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T13:40:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T13:40:00Z"
+ },
+ {
+  "_note": "Record of DESK-R2 exactly as returned by list_forward_schedules (qca MCP, tool_use_id call_<masked> lineage; the full list result sha256 a5bebbfbc263c2e3... is in the S1 report) before S1 cut #1 archived it at about 2026-11-23T23:1xZ. Restore = create a forward schedule with these fields under template tmpl_<masked>.",
+  "id": "sched_<masked>",
+  "name": "DESK-R2",
+  "description": "Midday research brief refresh for the Desk v2",
+  "environment_id": "env_<masked>",
+  "identity_id": "idn_<masked>",
+  "template_id": "tmpl_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "initial_events": [
+   {
+    "content": "Run the V2 research brief: MIDDAY",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "status": "archived 23 Nov",
+  "trigger_policy": {
+   "expression": "40 11 23-25 11 *",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "last_run_at": "2026-11-23T16:40:00Z"
+  },
+  "created_at": "2026-11-19T08:13:24Z",
+  "updated_at": "2026-11-23T16:40:00Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-23T06:30:04Z",
+  "description": "V2 post-close risk audit 2026-11-23/24/25 (request retry2, prompt 4a3b28b0, rehearsal 3 passed)",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V2 audit: CLOSE",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-AU",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "20 16 23-25 11 *",
+   "last_run_at": "2026-11-24T21:20:00Z",
+   "start_at": "2026-11-23T07:00:00Z",
+   "stop_at": "2026-11-26T06:00:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T21:20:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T21:20:00Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-23T06:30:11Z",
+  "description": "V2 post-close risk audit 2026-11-27 half day (request retry2, prompt 4a3b28b0, rehearsal 3 passed)",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V2 audit: CLOSE",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-AU2",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "20 13 27 11 *",
+   "last_run_at": null,
+   "start_at": "2026-11-23T07:00:00Z",
+   "stop_at": "2026-11-28T06:00:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-27T18:20:00Z"
+   ]
+  },
+  "updated_at": "2026-11-23T06:30:11Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-23T08:39:07Z",
+  "description": "Forward the audit headline lines to the Risk Manager's Slack DM, 15 min after DESK-AU (request audit-forward 2026-11-23, step F2).",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 300000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Reply with ONE message only: write no text before or between tool calls; run the command first, then answer with only the lines below.\nRun exactly, once:\nD=$(TZ=America/New_York date +%F); f=/data/drive/v1/app/audit/audit-$D.md; if [ -f \"$f\" ]; then awk '/^## AUDIT/{b=\"\"} {b=b $0 ORS} END{printf \"%s\", b}' \"$f\" | grep -E '^(## AUDIT|STANDING:|VERDICT:|A[1-4] |D[1-5] )'; else echo \"AUDIT MISSING for $D\"; fi\nThen reply with the first line \"AUDIT REPORT\" followed by the command's output, every line exactly as printed, and nothing else. Place no order and call no other tool.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-AUS",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [
+   {
+    "channel_id": "channel-<masked>",
+    "target": {
+     "external_id": "<slack-user>",
+     "type": "user"
+    },
+    "type": "im_channel"
+   }
+  ],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "35 16 23-25 11 *",
+   "last_run_at": "2026-11-24T21:35:00Z",
+   "start_at": "2026-11-23T08:40:00Z",
+   "stop_at": "2026-11-26T06:00:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T21:35:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T21:35:00Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-23T08:40:07Z",
+  "description": "Forward the audit headline lines to the Risk Manager's Slack DM, 15 min after DESK-AU2 (request audit-forward 2026-11-23, step F2).",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 300000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Reply with ONE message only: write no text before or between tool calls; run the command first, then answer with only the lines below.\nRun exactly, once:\nD=$(TZ=America/New_York date +%F); f=/data/drive/v1/app/audit/audit-$D.md; if [ -f \"$f\" ]; then awk '/^## AUDIT/{b=\"\"} {b=b $0 ORS} END{printf \"%s\", b}' \"$f\" | grep -E '^(## AUDIT|STANDING:|VERDICT:|A[1-4] |D[1-5] )'; else echo \"AUDIT MISSING for $D\"; fi\nThen reply with the first line \"AUDIT REPORT\" followed by the command's output, every line exactly as printed, and nothing else. Place no order and call no other tool.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-AUS2",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [
+   {
+    "channel_id": "channel-<masked>",
+    "target": {
+     "external_id": "<slack-user>",
+     "type": "user"
+    },
+    "type": "im_channel"
+   }
+  ],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "35 13 27 11 *",
+   "last_run_at": null,
+   "start_at": "2026-11-23T08:40:00Z",
+   "stop_at": "2026-11-28T06:00:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-27T18:35:00Z"
+   ]
+  },
+  "updated_at": "2026-11-23T08:40:07Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-23T23:45:13Z",
+  "description": "11-27 half-day flatten retry (12:52 ET)",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V1 tick procedure exactly as specified in your system prompt, starting at step 1. This is a scheduled fire; it carries no other instruction.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-V1C",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "52 12 27 11 *",
+   "last_run_at": null,
+   "start_at": "2026-11-23T23:46:00Z",
+   "stop_at": "2026-11-28T06:00:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-27T17:52:00Z"
+   ]
+  },
+  "updated_at": "2026-11-23T23:45:13Z"
+ },
+ {
+  "archived_at": null,
+  "created_at": "2026-11-24T05:25:54Z",
+  "description": "MAX pre-market fire after the 08:40 brief",
+  "environment_id": "env_<masked>",
+  "execution": {
+   "max_attempts": 1,
+   "max_concurrent_runs": 1,
+   "session_mode": "new_session",
+   "timeout_ms": 720000
+  },
+  "id": "sched_<masked>",
+  "identity_id": "idn_<masked>",
+  "initial_events": [
+   {
+    "content": "Run the V1 tick procedure exactly as specified in your system prompt, starting at step 1. This is a scheduled fire; it carries no other instruction.",
+    "type": "user.message"
+   }
+  ],
+  "initial_events_version": 1,
+  "metadata": {},
+  "name": "DESK-V1P",
+  "paused_reason": null,
+  "resources": [],
+  "sinks": [],
+  "source": "api",
+  "source_session_id": null,
+  "status": "active",
+  "template_id": "tmpl_<masked>",
+  "trigger_policy": {
+   "expression": "55 8 24-25,27 11 *",
+   "last_run_at": "2026-11-24T13:55:00Z",
+   "start_at": "2026-11-24T05:30:00Z",
+   "stop_at": "2026-11-28T06:00:00Z",
+   "timezone": "America/New_York",
+   "type": "cron",
+   "upcoming_runs_at": [
+    "2026-11-25T13:55:00Z"
+   ]
+  },
+  "updated_at": "2026-11-24T13:55:00Z"
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "_source": "The half day of 27 Nov, from the cloud sessions of the six runs that traded (07:04 to 12:32 New York time; the 12:52 retry found the account flat and stopped). Each 'said' is the manager's own view line from that run's plan.json; each 'reason' is the manager's reason for that order, as the 16:05 ET daily summary of 27 Nov lists it. The 12:32 rejection is from the same summary. Prices and fills are from the broker order list the 12:32 run saved after the flatten. The account value of each run is the guard's verify line, and the start is the guard's 07:04 begin line.",
+ "date": "2026-11-27",
+ "navStart": 106457.78,
+ "flatAt": "12:33",
+ "complete": true,
+ "coverage": "The record covers every run of the half day, 07:04 to 12:32; the guard flattened the book at 12:32 and the 12:52 retry found it flat.",
+ "cuts": {"10:32": {"QQQ": {"from": 82, "to": 62, "by": "the 40% per-stock rule"}}},
+ "open": [],
+ "runs": [
+  {"at": "07:04", "nav": 106435.33, "cancels": 0, "submits": 3, "verify": "OK",
+   "said": "Final half-day, index gap-up fading in pre-market (SPY 727.4 vs 731.5 pre high); NAV +6.46%, so protect the result: cut the laggard IWM, keep SPY/QQQ with half-off targets near the pre-market high.",
+   "orders": [
+    {"role": "SELL", "symbol": "IWM", "qty": 148, "limit": 272.30, "filled": 272.41, "reason": "Bank laggard: 37.9% NAV, only +1.3% pre vs QQQ +2.0% and weakest 20d trend; cuts the final-day drawdown risk."},
+    {"role": "TP", "symbol": "SPY", "qty": 20, "limit": 731.50, "reason": "Sell half of SPY just above the pre-market high 731.49 on any continuation into the open."},
+    {"role": "TP", "symbol": "QQQ", "qty": 16, "limit": 652.50, "reason": "Sell half of QQQ just below the pre-market high 652.56 on continuation."}
+   ]},
+  {"at": "08:55", "nav": 106517.06, "cancels": 0, "submits": 2, "verify": "OK",
+   "said": "TPs now cover all 41 (20 @ 731.5 + 21 @ 736). Sell the rest at a fire if SPY loses 726.0 (pre-market base low).",
+   "orders": [
+    {"role": "TP", "symbol": "SPY", "qty": 21, "limit": 736.00, "reason": "Sell the rest of SPY at +1.1% off the pre-market base, above the brief's T1 733; banks the final half between fires."},
+    {"role": "TP", "symbol": "QQQ", "qty": 17, "limit": 658.00, "reason": "Sell the rest of QQQ at +1.5% off here, on a continuation through the pre-market high 652.6."}
+   ]},
+  {"at": "09:42", "nav": 105944.58, "cancels": 4, "submits": 2, "verify": "OK",
+   "said": "Last session, half day: the gap-up is being sold across the board (QQQ -1.1% from open at session lows, NVDA now RED -1.5%, SMH gave back the whole +3% gap). Brief's risk-on is invalidated by the tape; bank the two index longs.",
+   "orders": [
+    {"role": "SELL", "symbol": "SPY", "qty": 41, "limit": 719.26, "filled": 721.78, "reason": "Broke the 726.0 base and the whole gap; bank +2.2% on SPY rather than carry 28% NAV with a stop 2% below market."},
+    {"role": "SELL", "symbol": "QQQ", "qty": 33, "limit": 636.43, "filled": 638.669, "reason": "QQQ -2.2% from the premarket high, NVDA red, semis reversed; bank +8.1% on QQQ (the day's best leg)."}
+   ]},
+  {"at": "10:32", "nav": 105967.09, "cancels": 0, "submits": 1, "verify": "OK",
+   "said": "Half-day final session: gap-up sold at 10:00 (SPY -0.38%/QQQ -0.52% from open) but a steady 10:25-10:35 bounce lifted QQQ 636.7->642.4 on rising closes; buy the bounce with a stop under the flush low, small size, half-day flatten 12:32.",
+   "orders": [
+    {"role": "BUY", "symbol": "QQQ", "qty": 62, "limit": 642.20, "filled": 641.651, "reason": "Bounce off the 10:20 flush low 636.72 with five higher 5-min closes; stop below the flush low, 50% NAV, QQQ is the liquid index vehicle."}
+   ]},
+  {"at": "11:32", "nav": 106257.87, "cancels": 0, "submits": 1, "verify": "OK",
+   "said": "Half-day final session: gap-up fully faded, QQQ/SPY flat near their opens after a 636.7->645.4 bounce; protect the +5.9% total by managing the QQQ leg into the 12:32 flatten.",
+   "orders": [
+    {"role": "SELL", "symbol": "QQQ", "qty": 31, "limit": 646.50, "filled": 646.50, "reason": "Take half profit inside today's range near the 646.61 high; half-day, lock gain before flatten."}
+   ]},
+  {"at": "12:32", "job": "FLATTEN", "nav": 106248.43, "cancels": 0, "submits": 1, "verify": "OK",
+   "said": "Flat — all positions zero, NAV 106,248.43.",
+   "orders": [
+    {"role": "M-FLAT", "symbol": "QQQ", "qty": 31, "limit": 644.67, "filled": 646.70, "reason": "FLATTEN: the half-day flatten from 12:32 ET."}
+   ],
+   "rejected": [{"role": "SELL", "symbol": "QQQ", "code": "SUPERSEDED_BY_BACKSTOP"}]}
+ ]
+}

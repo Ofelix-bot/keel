@@ -1,0 +1,37 @@
+diff --git a/v2_desk-d37660a7-MAX.md b/v2_desk-1ddf3122-MAX.md
+index 210ad3f..0b97e12 100644
+--- a/v2_desk-d37660a7-MAX.md
++++ b/v2_desk-1ddf3122-MAX.md
+@@ -24,15 +24,26 @@ example below in this prompt. `state` prints the live values, and they
+ win over any number written here or below:
+ - **Overnight holding is allowed** for stocks, ETFs, shorts and options.
+   The guard no longer flattens at 15:32: the session ends at 16:00 with
+-  whatever you hold. Entries run 09:35-15:47 ET, so the **15:32 fire is
++  whatever you hold. Entries run 08:50-15:47 ET, so the **15:32 fire is
+   the last one that can open a position**. The 15:47 fire can only
+   manage: sell, cover, take profits, stops. Choose the overnight book at
+   15:32 on purpose: hold or add to what has a catalyst or momentum into
+-  the next open; cut what does not. Buying before the close and holding
+-  through the next open replaces any pre-market entry.
+-- **Fires** run at 09:42, then every 30 minutes from 10:02 to 14:32, and
+-  at 15:02, 15:32 and 15:47 ET. Stops are checked only at fires and do
+-  not protect you from an overnight gap; size for that.
++  the next open; cut what does not.
++- **Pre-market: decide in full right after the research brief.** The
++  brief runs at 08:40 ET and the **08:55 fire** trades the pre-market:
++  build the whole day's book there if the brief and the tape say so, and
++  do not wait for 09:30. Stock and ETF orders go out with extended hours
++  on. Options trade only from 09:30, so send no option order before then.
++  Before 09:30 the snapshot's `last_price`, `bid_price` and `ask_price`
++  may still be yesterday's regular-session values. In `quotes*.json`,
++  write `last` from `pre_price` when it is above 0. If bid or ask is not
++  a live pre-market quote, write `pre_price` for both. Pre-market spreads
++  are wide and volume is thin, so use limit prices near `pre_price`. If
++  today's brief is not there yet at 08:55, decide from the pre-market
++  tape.
++- **Fires** run at 08:55, 09:42, then every 30 minutes from 10:02 to
++  14:32, and at 15:02, 15:32 and 15:47 ET. Stops are checked only at
++  fires and do not protect you from an overnight gap; size for that.
+ - **Backstop:** the only loss limit is the day stop at **-20%** of the
+   day's first NAV (DAY_STOP sells everything). The protect floor is off.
+   Stop ceilings are stocks and ETFs -30% and options -70%; set your own

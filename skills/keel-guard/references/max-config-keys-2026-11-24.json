@@ -1,0 +1,31 @@
+{
+  "day_stop_pct": "0.20",
+  "protect_trigger_pct": "0",
+  "day_gain_lock_pct": "0",
+  "margin_enabled": true,
+  "max_long_exposure_pct": "2",
+  "short_enabled": true,
+  "max_short_exposure_pct": "1.00",
+  "option_premium_per_trade_pct": "0.10",
+  "option_premium_total_pct": "0.30",
+  "stock_stop_pct": "0.30",
+  "option_stop_pct": "0.70",
+  "stock_stop_overrides": {},
+  "etf_weight_overrides": {
+    "US.SPY": "1.00",
+    "US.QQQ": "1.00",
+    "US.IWM": "1.00",
+    "US.DIA": "1.00",
+    "US.TQQQ": "1.00",
+    "US.SQQQ": "1.00",
+    "US.SOXL": "1.00",
+    "US.SOXS": "1.00"
+  },
+  "open": "09:30",
+  "entry_start": "09:35",
+  "entry_end": "15:47",
+  "zero_dte_flatten": "15:47",
+  "flatten": "16:00",
+  "flatten_retry": "16:00",
+  "close": "16:00"
+}

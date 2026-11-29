@@ -1,0 +1,158 @@
+{
+  "_source": "Every finished run of 25 Nov, 08:55 (before the open) to 14:02 New York time, from the run folders in the cloud drive export (plan.json, approved.json, verify.json, status.txt) and the guard's log (decisions.jsonl). Runs 08:55 to 11:47: each 'said' is the manager's view line from plan.json and each 'reason' the manager's reason for that order as approved.json holds it, verbatim; the 10:17 stop exit's reason is the guard's own log line. Runs 12:02 to 14:02 keep the wording of the earlier record (the manager's own reports); where that record had no 'said' line it is the plan.json view, and an empty reason was filled from approved.json. Fills are the broker's average fill prices from the order captures; 'filledSeen' is the run whose capture first shows a resting order filled. The account value of each run is the guard's verify line. 'firstCheck' lists the guard's refusals at a first check that did not stand: at 12:47 the guard checked the same plan again with fresh quotes, at 14:02 the manager replaced the plan in the same run; the build does not draw it. The 14:17 run began, captured the account (total 104,740.81) and positions, wrote no plan and placed nothing (status STOP-unfinished, verify NA); no later run of the day finished, so there is no close on file.",
+  "date": "2026-11-25",
+  "navStart": 103934.15,
+  "coverage": "The record covers every run of 25 Nov that finished, 08:55 before the open to 14:02. The 14:17 run began and stopped without a plan, no later run finished, and the 15:32 run that was to decide the overnight book never ran, so the book was carried as it stood at 14:02.",
+  "complete": false,
+  "open": [
+    { "symbol": "QQQ", "shares": 63, "takeProfit": "30 at 637.50" },
+    { "symbol": "IWM", "shares": 148, "takeProfit": "104 at 271.50" },
+    { "symbol": "SPY", "shares": 55, "takeProfit": "14 at 721.50" }
+  ],
+  "runs": [
+    { "at": "08:55", "nav": 103911.75, "cancels": 0, "submits": 1, "verify": "OK",
+      "said": "Gap-down risk-off premarket (SPY -1.5%, QQQ -3.5%) on hawkish core PCE; trimming the IWM long to the intended 60-sh hedge, holding KR/MRNA, no new shorts until after 10:00.",
+      "orders": [
+        { "role": "SELL", "symbol": "IWM", "qty": 80, "limit": 263.50, "filled": 263.50, "filledSeen": "09:42", "reason": "Trim IWM to 60-sh hedge per brief; reduce gross long before risk-off shorts after 10:00." }
+      ] },
+    { "at": "09:42", "nav": 103947.37, "cancels": 0, "submits": 3, "verify": "OK",
+      "said": "Risk-off gap-down continues (SPY -0.75% from open, QQQ -1.11%, SMH -1.49%); not chasing at 09:42, but starting a half-size QQQ short on a break below the current session low and setting TPs/stops on the long hedge.",
+      "orders": [
+        { "role": "TP", "symbol": "KR", "qty": 285, "limit": 71.10, "filled": 71.10, "filledSeen": "10:17", "reason": "Bank part of the defensive gain inside today's range (high 71.25); set inside range per A4." },
+        { "role": "TP", "symbol": "MRNA", "qty": 10, "limit": 218.00, "filled": 218.00, "filledSeen": "10:02", "reason": "Reduce the bio loss on a bounce inside today's range rather than market out at a loss (A2)." },
+        { "role": "SHORT", "symbol": "QQQ", "qty": 30, "limit": 609.80, "filled": 610.219, "reason": "Start the core QQQ short on a break of the current session low; stop 627.30 below the 11-24 low invalidation level 631.15." }
+      ] },
+    { "at": "10:02", "nav": 103793.07, "cancels": 0, "submits": 3, "verify": "OK",
+      "said": "Risk-off tech de-rading continues: SMH broke 400 and ORCL broke its overnight low, while QQQ still holds above 606.23; adding to the short-the-laggard book and covering half QQQ at T1.",
+      "orders": [
+        { "role": "TP-COVER", "symbol": "QQQ", "qty": 15, "limit": 600.00, "reason": "Cover half the QQQ short at T1 600.00 per the risk-off plan; trail the rest below the last higher high." },
+        { "role": "SHORT", "symbol": "SMH", "qty": 30, "limit": 404.14, "filled": 405.865, "reason": "Semi laggard breaks the 400.00 shelf (low 394.83); express the AI/tech de-rating with a stop above the 11-24 low 418.41." },
+        { "role": "SHORT", "symbol": "ORCL", "qty": 58, "limit": 102.00, "filled": 102.368, "reason": "AI-credit casualty breaks the overnight low 102.84; stop above the 11-24 low 108.24." }
+      ] },
+    { "at": "10:17", "nav": 104300.82, "cancels": 0, "submits": 3, "verify": "OK",
+      "said": "Risk-off tech de-rating intact after the first 30-min bar; SMH and ORCL shorts are working, QQQ still probing, IWM hedge holding. Widening the IWM stop so the hedge can breathe, banking half the working shorts at T1.",
+      "orders": [
+        { "role": "M-STOP", "symbol": "IWM", "qty": 60, "limit": 261.23, "side": "sell", "filled": 261.78, "reason": "stock at -3.65% from cost, hard stop -3.04%" },
+        { "role": "TP-COVER", "symbol": "SMH", "qty": 15, "limit": 396.85, "reason": "Cover half the SMH short at T1 396.85 (11-20 low) inside today's range; trail the rest above 405." },
+        { "role": "TP-COVER", "symbol": "ORCL", "qty": 29, "limit": 99.50, "reason": "Cover half the ORCL short at 99.50 just above today's low 99.34; trail the rest above 103.40." }
+      ] },
+    { "at": "10:32", "nav": 103975.76, "cancels": 2, "submits": 5, "verify": "OK",
+      "said": "Risk-off AI/tech de-rating continues into the 10:30 bar; adding to the working SMH/ORCL/QQQ shorts while the 11-20 lows give the next triggers.",
+      "orders": [
+        { "role": "TP-COVER", "symbol": "SMH", "qty": 30, "limit": 396.85, "filled": 396.847, "filledSeen": "10:47", "reason": "Cover half the enlarged SMH short at the 11-20 low T1." },
+        { "role": "TP-COVER", "symbol": "ORCL", "qty": 58, "limit": 99.50, "reason": "Cover half the enlarged ORCL short just above today's low 99.34." },
+        { "role": "SHORT", "symbol": "SMH", "qty": 30, "limit": 398.50, "filled": 399.78, "reason": "Add to the semi laggard short on the break of the 400 shelf toward the 11-20 low 396.85." },
+        { "role": "SHORT", "symbol": "ORCL", "qty": 58, "limit": 100.20, "filled": 100.60, "reason": "Add to the AI-credit casualty short as it probes today's low 99.34." },
+        { "role": "SHORT", "symbol": "QQQ", "qty": 30, "limit": 611.20, "filled": 613.37, "reason": "Add to the core QQQ short on continuation below the 10:00-10:30 bar high; invalid above 631.15." }
+      ],
+      "guardAlerts": [
+        "ORDERS_INCOMPLETE: orders.json has 10 of the date's orders where an earlier check (2026-11-25/1017) saw 11"
+      ] },
+    { "at": "10:47", "nav": 104392.58, "cancels": 1, "submits": 2, "verify": "OK",
+      "said": "Risk-off tech de-rating accelerates into the 10:47 fire; SMH probes the 11-20 low, QQQ nears 606, ORCL holds near session lows; adding to SMH on the breakdown and tightening stops on all shorts.",
+      "orders": [
+        { "role": "TP-COVER", "symbol": "QQQ", "qty": 30, "limit": 600.00, "reason": "Cover half the QQQ short at T1 600.00." },
+        { "role": "SHORT", "symbol": "SMH", "qty": 30, "limit": 396.50, "filled": 398.48, "reason": "Add to the semi short on a break of the 11-20 low 396.85." }
+      ] },
+    { "at": "11:02", "nav": 104618.04, "cancels": 1, "submits": 1, "verify": "OK",
+      "said": "Risk-off tape stalls into the 11:00 bar; QQQ/SMH/ORCL hold above today's lows. Tightening stops on working shorts and lowering ORCL T1 toward the brief's 98 target; no new adds until a clean break below 606.23/396.85.",
+      "orders": [
+        { "role": "COVER", "symbol": "ORCL", "qty": 58, "limit": 99.00, "reason": "Cover half the ORCL short at 99.00 inside today's range; trail the rest above 102.00." }
+      ] },
+    { "at": "11:17", "nav": 104808.65, "cancels": 1, "submits": 3, "verify": "OK",
+      "said": "Risk-off tape gaps down and coils at the lows: QQQ -4.5%, SMH -7.3%, ORCL -9% on the close; last three 30-min bars failed to reclaim the opens, SMH/ORCL are pressing fresh session lows, so I stay short the laggards, add a small SMH tranche on a new low and bank halves into weakness.",
+      "orders": [
+        { "role": "TP-COVER", "symbol": "QQQ", "qty": 60, "limit": 604.00, "reason": "Bank half the QQQ short just under today's low 607.76." },
+        { "role": "TP-COVER", "symbol": "SMH", "qty": 60, "limit": 388.00, "reason": "Bank half the SMH short below the 11-20 low, inside a plausible next leg." },
+        { "role": "SHORT", "symbol": "SMH", "qty": 30, "limit": 394.60, "filled": 395.31, "reason": "Add to the epicenter short only on a break of the session low 394.83." }
+      ] },
+    { "at": "11:32", "nav": 104622.79, "cancels": 0, "submits": 0, "verify": "OK",
+      "said": "Risk-off day intact (SPY -2.7%, QQQ -4.3%, SMH -7.2%, ORCL -8.5%) but the down leg stalled at 10:00; short book is +640 and I keep it with stops just above the recent 30-min highs rather than banking a trend that the brief says runs into 11-27.",
+      "orders": [] },
+    { "at": "11:47", "nav": 104741.90, "cancels": 1, "submits": 2, "verify": "OK",
+      "said": "Risk-off day stalls mid-session (SPY -2.7%, QQQ -4.3%, SMH -7.3%, ORCL -8.6% vs prev close) with all three legs basing above the morning lows; short book +690, NAV 104,645 (+4.65% total, 355 from the +5% target) so I bank the stalest leg (QQQ, gave back 60% of its peak) by half and keep the two working laggards with tight stops.",
+      "orders": [
+        { "role": "COVER", "symbol": "QQQ", "qty": 30, "limit": 610.70, "filled": 609.79, "reason": "Bank half the QQQ short: gave back 60% of its peak with no progress in two hours." },
+        { "role": "TP-COVER", "symbol": "QQQ", "qty": 30, "limit": 604.00, "reason": "Rest a cover on the remaining 30 sh just under today's low 607.76." }
+      ] },
+    { "at": "12:02", "nav": 103864.10, "cancels": 3, "submits": 3, "verify": "OK",
+      "said": "QQQ −3.6%, SMH −6.4% vs prev close but all legs have ground up off the gapped lows for two hours — I banked the weakest leg, kept the two with tight stops.",
+      "orders": [
+        { "role": "COVER", "symbol": "ORCL", "qty": 116, "limit": 102.02, "filled": 101.70, "reason": "it gave back 2.5% of a 2.1% peak and bounced hardest off its low." },
+        { "role": "TP-COVER", "symbol": "QQQ", "qty": 30, "limit": 608.20, "reason": "cover 30 @608.20 rests above today's low 607.76; hard stop 618.52; cover all if QQQ reclaims 619.38." },
+        { "role": "TP-COVER", "symbol": "SMH", "qty": 60, "limit": 394.50, "reason": "cover 60 @394.50 rests above today's low 393.88; hard stop 403.51; cover all on a reclaim of 407.22; no add (free cash negative)." }
+      ] },
+    { "at": "12:17", "nav": 102916.40, "cancels": 2, "submits": 3, "verify": "OK",
+      "said": "Gap-down risk-off day has reversed: SPY 710.05, a new session high (+1.0% from open) after a 25-minute ramp on rising volume off the 695.45 low; both short legs are stopped through, so I cover, kill the stale TP-cover buys, and go long SPY for the gap fill.",
+      "orders": [
+        { "role": "M-STOP", "side": "cover", "symbol": "QQQ", "qty": 30, "limit": 625.16, "filled": 623.33, "reason": "stop 618.52 was blown through at 623.28." },
+        { "role": "M-STOP", "side": "cover", "symbol": "SMH", "qty": 90, "limit": 409.63, "filled": 408.44, "reason": "stop 403.51 blown through at 408.25." },
+        { "role": "BUY", "symbol": "SPY", "qty": 55, "limit": 710.75, "filled": 709.925, "reason": "Trigger: sell half at 716.30 (gap fill), cut all on a 30-min close below 703.0; the 701.5 hard stop covers the rest." }
+      ],
+      "rejected": [
+        { "role": "COVER", "symbol": "QQQ", "code": "SUPERSEDED_BY_BACKSTOP" },
+        { "role": "COVER", "symbol": "SMH", "code": "SUPERSEDED_BY_BACKSTOP" }
+      ] },
+    { "at": "12:32", "nav": 102906.27, "cancels": 0, "submits": 2, "verify": "OK",
+      "said": "Gap-down risk-off day is bouncing: the 12:00-12:30 bar ramped SPY 701.6->710.35 and QQQ 613.9->623.7 on ~1.5x volume off the lows, so I stay long the index (SPY held) and add QQQ, each with a stop under that bar's low.",
+      "orders": [
+        { "role": "TP", "symbol": "SPY", "qty": 28, "limit": 714.00, "reason": "12:00–12:30 bar ramped 701.6→710.35 on ~1.5x volume and price holds above the open (703.02). Half rests at 714.00; hard stop 701.50; cut the rest on a 30-min close below 703.0.", "filled": 714.00, "filledSeen": "13:17" },
+        { "role": "BUY", "symbol": "QQQ", "qty": 64, "limit": 621.60, "filled": 620.421, "reason": "+2.6% off the 607.76 gap low on the day's largest 30-min volume. Stop 612.80 (−1.3%, under the 613.23 bar low); first TP ~629.50 to be set at 13:02." }
+      ] },
+    { "at": "12:47", "nav": 103265.85, "cancels": 0, "submits": 2, "verify": "OK",
+      "said": "Gap-down risk-off reversal keeps going: SPY +1.1%, QQQ +1.1%, IWM +1.3% from open on rising 30-min volume; holding the SPY/QQQ long leg, adding IWM to it, stops under the 12:00-12:30 bar lows.",
+      "orders": [
+        { "role": "TP", "symbol": "QQQ", "qty": 64, "limit": 629.20, "reason": "TP working @ 629.20; cut if QQQ closes below 613.20 / loses 612.80.", "auto": "The first check refused this order for a stale quote. With fresh quotes the guard priced it: cost 620.421 x (1 + 0.5 x mean daily range 2.83%) = 629.20, for all 64 shares." },
+        { "role": "BUY", "symbol": "IWM", "qty": 90, "limit": 266.70, "filled": 266.70, "reason": "Stop under 263.30 (today’s open / last higher low); cut if it loses 263.00." }
+      ],
+      "firstCheck": [
+        { "role": "TP", "symbol": "QQQ", "code": "NO_FRESH_QUOTE", "text": "US.QQQ: quote is 125 s from the check time (limit 120)" }
+      ] },
+    { "at": "13:02", "nav": 103370.76, "cancels": 1, "submits": 1, "verify": "OK",
+      "said": "Gap-down reversal continues: SPY/QQQ/IWM all at new session highs on rising 30-min volume; fully invested at ~1x NAV long, broker buying power exhausted, so manage the leg — sell half QQQ into strength, tighten stops under the last 30-min lows, let the rest run toward gap fill.",
+      "orders": [
+        { "role": "TP", "symbol": "QQQ", "qty": 32, "limit": 629.20, "reason": "half TP 32 @ $629.20 working; HOLD the remaining 32 for gap-fill toward $638.10, sell if it loses $619.00.", "filled": 640.61, "filledSeen": "13:17" }
+      ] },
+    { "at": "13:17", "nav": 104342.93, "cancels": 0, "submits": 5, "verify": "OK",
+      "said": "Cash is down to ~6k after the adds; next add would require a higher high or a swap at the next fire.",
+      "orders": [
+        { "role": "BUY", "symbol": "QQQ", "qty": 30, "limit": 627.66, "filled": 627.321, "reason": "HOLD; TP 32 @ 630 rests, sell the rest on a close below ~619 (12:30 bar low)." },
+        { "role": "TP", "symbol": "QQQ", "qty": 32, "limit": 630.00, "reason": "Bank half the QQQ position into the 630 continuation level / approach to the 631.15 invalidation zone.", "filled": 630.00, "filledSeen": "13:47" },
+        { "role": "BUY", "symbol": "IWM", "qty": 59, "limit": 268.13, "filled": 268.046, "reason": "HOLD; TP 45 @ 269 rests, sell the rest on a close below ~265.37." },
+        { "role": "TP", "symbol": "IWM", "qty": 45, "limit": 269.00, "reason": "Bank half the IWM position at a reachable extension toward yesterday's range / 269 resistance.", "filled": 269.00, "filledSeen": "13:47" },
+        { "role": "TP", "symbol": "SPY", "qty": 13, "limit": 715.00, "reason": "HOLD; TP 13 @ 715 rests, sell the rest on a close below ~706.50.", "filled": 715.00, "filledSeen": "13:32" }
+      ] },
+    { "at": "13:32", "nav": 104233.94, "cancels": 11, "submits": 1, "verify": "OK",
+      "said": "Reversal leg holds: SPY/QQQ/IWM at new session highs after the 13:00 bar; clean up stale short-side buy orders and add SPY on any pullback into the 13:00-13:30 range.",
+      "orders": [
+        { "role": "BUY", "symbol": "SPY", "qty": 21, "limit": 712.00, "reason": "TP 13 @ 715 stays; working add of 21 @ 712.00 on pullback. Sell all SPY if it closes below 710.00." }
+      ] },
+    { "at": "13:47", "nav": 104668.58, "cancels": 1, "submits": 5, "verify": "OK",
+      "said": "QQQ reclaimed the brief's 631.15 invalidation), so I took the brief's rotation read (IWM leads) and rejected its shorts.",
+      "orders": [
+        { "role": "BUY", "symbol": "QQQ", "qty": 25, "limit": 632.50, "filled": 632.209, "reason": "TP 30 @637.50 at the 638.10 gap fill, sell the rest if QQQ loses 628.00 or SPY loses 713.00 on a 30-min close." },
+        { "role": "TP", "symbol": "QQQ", "qty": 30, "limit": 637.50, "reason": "Bank half of QQQ into the 638.10 gap fill." },
+        { "role": "BUY", "symbol": "IWM", "qty": 30, "limit": 269.50, "filled": 269.29, "reason": "TP 104 @271.50, sell the rest if IWM loses 267.00." },
+        { "role": "TP", "symbol": "IWM", "qty": 104, "limit": 271.50, "reason": "Bank half of IWM into the 271.50 extension level." },
+        { "role": "TP", "symbol": "SPY", "qty": 14, "limit": 721.50, "reason": "TP 14 @721.50, sell if SPY loses 712.50." }
+      ],
+      "guardAlerts": [
+        "VERIFY_PROBLEM: cancel private US.SPY left working"
+      ] },
+    { "at": "14:02", "nav": 104721.72, "cancels": 0, "submits": 3, "verify": "OK",
+      "said": "Tightened stops to QQQ -1.25%, IWM -1.0%, SPY -0.30% under the new average cost. Book is ~1.15x NAV long; no shorts today.",
+      "orders": [
+        { "role": "BUY", "symbol": "QQQ", "qty": 8, "limit": 633.57, "filled": 632.819, "reason": "HOLD; TP 30 @ 637.50 working; cut the rest on a close below 626.62 (13:30 low)." },
+        { "role": "BUY", "symbol": "IWM", "qty": 14, "limit": 269.33, "filled": 269.226, "reason": "HOLD; TP 104 @ 271.50 working; cut the rest on a close below 267.82 (13:30 low)." },
+        { "role": "BUY", "symbol": "SPY", "qty": 41, "limit": 717.63, "filled": 717.60, "reason": "HOLD; TP 14 @ 721.50 working; cut the rest on a close below 712.73 (13:30 low)." }
+      ],
+      "firstCheck": [
+        { "role": "TP", "symbol": "QQQ", "code": "NO_FRESH_QUOTE", "text": "US.QQQ: quote is 144 s from the check time (limit 120)" },
+        { "role": "TP", "symbol": "IWM", "code": "NO_FRESH_QUOTE", "text": "US.IWM: quote is 144 s from the check time (limit 120)" },
+        { "role": "TP", "symbol": "SPY", "code": "LONG_ONLY", "text": "US.SPY: SELL 27 exceeds the 14 held" },
+        { "role": "BUY", "symbol": "QQQ", "code": "NO_FRESH_QUOTE", "text": "US.QQQ: quote is 144 s from the check time (limit 120)" },
+        { "role": "BUY", "symbol": "IWM", "code": "NO_FRESH_QUOTE", "text": "US.IWM: quote is 144 s from the check time (limit 120)" },
+        { "role": "BUY", "symbol": "SPY", "code": "NO_FRESH_QUOTE", "text": "US.SPY: quote is 145 s from the check time (limit 120)" }
+      ] }
+  ]
+}

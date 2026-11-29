@@ -1,0 +1,12 @@
+{
+  "rollout_stage": "FULL",
+  "account_profile": "COMPETITION",
+  "competition_authorised_utc": "2026-11-18T11:40:00Z",
+  "competition_directive": "Risk Manager instruction 2026-11-18 (CHG-10): switch to COMPETITION today, aggressive tier",
+  "stop_mode": "SYNTHETIC",
+  "quote_mode": "BID_ASK",
+  "exit_order_type": "LIMIT",
+  "size_floor": "NORMAL",
+  "entries_enabled": true,
+  "redteam_mode": "OFF"
+}
