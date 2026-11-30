@@ -2,7 +2,7 @@
 
 One desk of four LLM agents, run under two mandates. A Python guard decides what reaches the broker. A human sets its limits.
 
-Start here: the [presentation](https://ofelix-bot.github.io/keel/deck/keel-phone-v14.html) and the [decision replay](https://ofelix-bot.github.io/keel/dashboard/replay-v13.html). Both also open from disk, at `deck/keel-phone-v14.html` and `dashboard/replay-v13.html`.
+Start here: the [presentation](https://ofelix-bot.github.io/keel/deck/keel-phone-v14.html) and the [decision replay](https://ofelix-bot.github.io/keel/dashboard/replay-v13.html). Both also open from disk, at `deck/keel-phone-v14.html` and `dashboard/replay-v13.html`. The [38-second screen capture of the decision replay's guided tour](https://ofelix-bot.github.io/keel/dashboard/replay-tour.mp4) is also available.
 
 Keel traded a moomoo paper account in the moomoo x Qoder AI Trading Agent Challenge. The package holds masked copies of the deployed prompts, the guard and its tests, the schedules, a selected record and an offline demo of one guard run. MIN and MAX are mandates, not people.
 
@@ -194,7 +194,7 @@ Prompts, the guard and its 148 tests, the 13 schedules, the reviewer and the rec
 | `schedules/` | The 13 schedules as a 25 Nov snapshot, not the final cloud state. |
 | `record/` | Daily summaries for 18 to 24 Nov and selected run records for 25 and 27 Nov. The per-run folders (captures, plans, `approved.json`, `verify.json`) are not packaged. `nav-runs.json` carries its own totals, anchored on the 25 Nov 14:17 capture, and the daily files carry the reporter's figures as posted; the pages anchor 25 Nov at the 14:02 run, so their splits differ slightly. |
 | `requests/` | Written requests and quoted decisions. |
-| `dashboard/` | `replay-v13.html`, the record as a page; opens from disk. |
+| `dashboard/` | `replay-v13.html`, the record as a page; opens from disk. `replay-tour.mp4`, a screen capture of the decision replay's guided tour. |
 | `deck/` | `keel-phone-v14.html`, the presentation; opens from disk. |
 | `reviewer/` | Reviewer task, `brief.py` and sample input. |
 | `demo/` | `run_once.py`, the offline run. |
@@ -206,6 +206,6 @@ Prompts, the guard and its 148 tests, the 13 schedules, the reviewer and the rec
 
 Orders, reasons, research briefs and audits: the agents on Qoder Cloud Agents. Deploys, hash read-backs and reports: local Qoder.
 
-The four `SKILL.md` files and this README were written in local Qoder, which also ran the builds and the 148 guard tests on the final version and made this repository's commit. Prompts, the guard, the dashboard and the deck were written under the risk manager's direction. The nightly review is a scheduled task on the risk manager's PC, outside the desk.
+The four `SKILL.md` files and this README were written in local Qoder, which also ran the builds and the 148 guard tests on the final version, recorded the screen capture and made this repository's commits. Prompts, the guard, the dashboard and the deck were written under the risk manager's direction. The nightly review is a scheduled task on the risk manager's PC, outside the desk.
 
 The risk manager set the limits and the mandates.
