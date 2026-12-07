@@ -3123,8 +3123,8 @@ function startDeck() {
   window.addEventListener("keydown", (event) => {
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     const inPhone = event.target.closest?.(".phone, .mark");
-    if (["ArrowRight", "PageDown"].includes(event.key) || (event.key === " " && !inPhone)) { event.preventDefault(); forward(); }
-    else if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); back(); }
+    if (["ArrowRight", "PageDown", "ArrowDown"].includes(event.key) || (event.key === " " && !inPhone)) { event.preventDefault(); forward(); }
+    else if (["ArrowLeft", "PageUp", "ArrowUp"].includes(event.key)) { event.preventDefault(); back(); }
     else if (event.key === "Home") show(0);
     else if (event.key === "End") show(stops.length - 1);
   });
